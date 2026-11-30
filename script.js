@@ -66,7 +66,6 @@
       briefing: "Your first mission is to make Python speak. You will meet the print() function, display text, and understand how a simple Python file runs.",
       challengeTitle: "Send a welcome message",
       challengePrompt: "Write a Python program that prints exactly the welcome message shown in the output target.",
-      starterCode: 'print("Hello, ByteQuest!")',
       expectedOutput: "Hello, ByteQuest!"
     },
     2: {
@@ -76,7 +75,6 @@
       briefing: "Learn how to store and update information using variables. This level unlocks after First Steps.",
       challengeTitle: "Welcome the hero",
       challengePrompt: 'Create a variable named hero containing "BYTE", then use it to print the welcome message.',
-      starterCode: 'hero = "BYTE"\nprint("Welcome, " + hero + "!")',
       expectedOutput: "Welcome, BYTE!"
     },
     3: {
@@ -86,7 +84,6 @@
       briefing: "Discover how text, whole numbers, decimal numbers and true/false values behave.",
       challengeTitle: "Turn text into a number",
       challengePrompt: 'The value "12" is text. Convert it to an integer, add 8, and print the result.',
-      starterCode: 'number_text = "12"\nnumber = int(number_text)\nprint(number + 8)',
       expectedOutput: "20"
     },
     4: {
@@ -96,7 +93,6 @@
       briefing: "Put your values to work with calculations and comparisons. This stop builds on variables and data types.",
       challengeTitle: "Calculate the crystal cost",
       challengePrompt: "A crystal costs 7 coins. Create price and quantity variables for 4 crystals, then print the total cost.",
-      starterCode: "price = 7\nquantity = 4\nprint(price * quantity)",
       expectedOutput: "28"
     },
     5: {
@@ -106,7 +102,6 @@
       briefing: "Guide your program through branching paths by checking conditions and choosing what happens next.",
       challengeTitle: "Open the mountain gate",
       challengePrompt: "Check whether key equals 42. Print Door unlocked when it does, otherwise print Try again.",
-      starterCode: 'key = 42\nif key == 42:\n    print("Door unlocked")\nelse:\n    print("Try again")',
       expectedOutput: "Door unlocked"
     },
     6: {
@@ -116,7 +111,6 @@
       briefing: "Help BYTE cross the river by repeating actions with for and while loops.",
       challengeTitle: "Count the stepping stones",
       challengePrompt: "Use a for loop to print the numbers 1 through 5, one number on each line.",
-      starterCode: "for number in range(1, 6):\n    print(number)",
       expectedOutput: "1\n2\n3\n4\n5"
     },
     7: {
@@ -126,7 +120,6 @@
       briefing: "Create your own tools with functions, pass in information, and return useful results.",
       challengeTitle: "Build a doubling spell",
       challengePrompt: "Write a function named double that returns a number multiplied by 2. Call it with 6 and print the result.",
-      starterCode: "def double(number):\n    return number * 2\n\nprint(double(6))",
       expectedOutput: "12"
     },
     8: {
@@ -136,7 +129,6 @@
       briefing: "The guardian's challenge will combine the concepts from the whole chapter. Clear the earlier levels to unlock the arena.",
       challengeTitle: "Guardian challenge: sum the even crystals",
       challengePrompt: "Use a loop and an if statement to add only the even numbers in the list, then print the total. The list is [4, 7, 2, 9, 6].",
-      starterCode: "crystals = [4, 7, 2, 9, 6]\ntotal = 0\nfor crystal in crystals:\n    if crystal % 2 == 0:\n        total += crystal\nprint(total)",
       expectedOutput: "12"
     }
   };
@@ -643,7 +635,7 @@
     byId("compilerExpectedOutput").textContent = level.expectedOutput;
     byId("compilerConceptTitle").textContent = explanation[0];
     byId("compilerConceptExplanation").textContent = explanation[1];
-    pythonCodeEditor.value = level.starterCode;
+    pythonCodeEditor.value = "";
     pythonProgramInput.value = "";
     pythonProgramOutput.textContent = "Your program output will appear here.";
     compilerJudgeFeedback.textContent = "Run your solution to check it against the expected output.";
@@ -662,7 +654,6 @@
   const compilerRunHint = byId("compilerRunHint");
   const compilerExecutionTime = byId("compilerExecutionTime");
   const compilerJudgeFeedback = byId("compilerJudgeFeedback");
-  const starterPythonCode = pythonCodeEditor.value;
   let pythonWorker = null;
   let pythonWorkerReady = false;
   let pythonRunTimer = null;
@@ -762,9 +753,9 @@
     if (event.target === pythonCompilerDialog) pythonCompilerDialog.close();
   });
   byId("resetPythonCode").addEventListener("click", () => {
-    pythonCodeEditor.value = pythonLevels[selectedPythonLevel].starterCode;
+    pythonCodeEditor.value = "";
     pythonProgramInput.value = "";
-    pythonProgramOutput.textContent = "Example restored. Press Run code when ready.";
+    pythonProgramOutput.textContent = "Editor cleared. Write your own solution, then press Run code.";
     compilerJudgeFeedback.textContent = "Run your code to check it against this mission's output target.";
     compilerJudgeFeedback.dataset.state = "idle";
     compilerExecutionTime.textContent = "";
