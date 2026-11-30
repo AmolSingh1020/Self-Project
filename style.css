@@ -392,3 +392,29 @@ body.world-transition-active{overflow:hidden}
 /* My Journeys navigation control */
 .journey-nav-button { border:0; background:transparent; font:inherit; cursor:pointer; color:inherit; padding:0; }
 .journey-nav-button:hover { color:var(--accent, #8b62e8); }
+
+/* ByteQuest cinematic-first layout: the former marketing homepage is no longer the active destination. */
+body > header.site-header{position:fixed;top:0;left:0;right:0;z-index:20;min-height:54px;background:#19162eeb;border-bottom:1px solid #ffffff18;color:#fff;padding:8px 18px;backdrop-filter:blur(12px)}
+body > main,body > footer.site-footer{display:none!important}
+.python-map-dialog{position:fixed;inset:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;border-radius:0;overflow:hidden;background:#cde6b9;box-shadow:none}
+.python-map-dialog::backdrop{background:#11152b88;backdrop-filter:blur(4px)}
+.python-map-window{height:100dvh}
+.python-map-header{position:absolute;top:58px;left:16px;right:16px;grid-template-columns:auto 1fr auto;padding:12px 16px;border-radius:16px;background:#fffdf3ed;box-shadow:0 8px 28px #2b3d3550;z-index:5}
+.python-map-heading{text-align:left}.python-map-heading h2{font-size:23px}.python-map-heading p{font-size:10px}
+.python-map-layout{display:block;position:absolute;inset:0;padding:0;background:none}
+.python-map-viewport{position:absolute;inset:0;border:0;border-radius:0;overflow:auto;background:#cde6b9;scrollbar-width:thin}
+.python-map-canvas{width:100%;height:1800px;min-height:1800px;position:relative;background:linear-gradient(180deg,#c7e7bb,#e3efc9 26%,#b9dfc8 55%,#c9e9c7 80%,#b5d7b7)}
+.python-map-route{viewBox:auto}
+.python-level-node{width:140px;min-height:130px}
+.python-level-node.is-current{z-index:6;transform:translate(-50%,-50%) scale(1.18)}
+.python-level-node.is-current .level-node-circle{animation:current-level-glow 2.2s ease-in-out infinite, current-node-bob 3.4s ease-in-out infinite}
+.python-level-panel{position:fixed;z-index:7;right:22px;bottom:62px;width:min(320px,calc(100vw - 30px));max-height:42vh;overflow:auto;background:#fffdf3f0;backdrop-filter:blur(12px);box-shadow:0 14px 40px #293e3555;border-radius:18px;padding:18px}
+.python-map-footer{position:fixed;left:14px;right:14px;bottom:10px;width:auto;height:38px;z-index:6;border-radius:13px;background:#fffdf3eb;box-shadow:0 4px 18px #243d2d30}
+.python-map-header .map-back-button{background:#fff;border-color:#ded7c7}
+@keyframes current-node-bob{0%,100%{translate:0 0}50%{translate:0 -5px}}
+/* Opening art motion: animated sword glint and soft monster aura, layered over the supplied artwork. */
+.intro-stage::before{content:"";position:absolute;z-index:1;pointer-events:none;left:33.5%;top:22%;width:7.5%;height:27%;transform:rotate(-18deg);background:linear-gradient(110deg,transparent 0%,#ffffff00 35%,#fffbdcbb 49%,#ffffff 52%,#fffbdc00 62%,transparent 100%);mix-blend-mode:screen;clip-path:polygon(42% 0,62% 0,100% 82%,55% 100%,0 84%);animation:sword-glint 4.8s ease-in-out infinite}
+.intro-stage::after{content:"";position:absolute;z-index:1;pointer-events:none;right:0;top:0;width:43%;height:78%;background:radial-gradient(ellipse at 65% 48%,#e65cff3c 0%,#883aff25 38%,transparent 70%);mix-blend-mode:screen;animation:monster-aura 5.5s ease-in-out infinite alternate}
+@keyframes sword-glint{0%,60%,100%{opacity:0;transform:translateX(-12%) rotate(-18deg)}70%{opacity:.85}82%{opacity:.25;transform:translateX(22%) rotate(-18deg)}}
+@keyframes monster-aura{0%{opacity:.45;transform:scale(.96)}100%{opacity:1;transform:scale(1.05)}}
+@media(max-width:700px){.python-map-header{left:8px;right:8px;top:55px;grid-template-columns:auto 1fr auto;padding:8px}.python-map-heading h2{font-size:19px}.python-map-heading p{display:none}.python-map-layout{overflow:visible}.python-map-canvas{min-width:720px}.python-map-viewport{overflow:auto}.python-level-panel{right:10px;bottom:58px;max-height:38vh;width:270px}.python-map-footer{left:7px;right:7px}.map-chapter-progress{max-width:115px}}
