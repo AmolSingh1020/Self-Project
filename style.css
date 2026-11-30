@@ -563,3 +563,50 @@ button:focus-visible{outline:3px solid #d8f36a;outline-offset:3px}
 @media(max-width:640px){.intro-music-toggle{left:2%;top:4%;}.picker-music-toggle{padding:7px 9px}.map-music-toggle{font-size:6px;padding:4px 6px}}
 
 .intro-music-toggle{left:auto!important;right:12.5%!important;top:4%!important}
+
+/* Path selection: vertical cards with BYTE hopping onto the active choice. */
+.picker-panel-v2 .picker-modes{display:grid!important;grid-template-columns:1fr!important;gap:14px!important}
+.picker-panel-v2 .mode-option{position:relative;padding-right:84px!important;overflow:visible!important}
+.picker-panel-v2 .mode-frog{position:absolute;right:20px;top:50%;display:block;font-size:38px;opacity:0;transform:translate(12px,-35%) scale(.55);filter:drop-shadow(0 5px 4px #09051f88);pointer-events:none;transition:opacity .18s,transform .28s cubic-bezier(.2,.85,.25,1.35)}
+.picker-panel-v2 .mode-option:hover .mode-frog,.picker-panel-v2 .mode-option:focus-visible .mode-frog,.picker-panel-v2 .mode-option[aria-pressed=true] .mode-frog{opacity:1;transform:translate(0,-52%) scale(1);animation:byte-frog-hop 1.7s ease-in-out infinite}
+@keyframes byte-frog-hop{0%,100%{translate:0 0}45%{translate:0 -7px}65%{translate:0 -2px}}
+@media(max-width:760px){.picker-panel-v2 .picker-modes{grid-template-columns:1fr!important}.picker-panel-v2 .mode-option{grid-template-columns:64px 1fr!important;text-align:left!important;justify-items:stretch!important;min-height:104px!important}.picker-panel-v2 .mode-copy small{display:block!important}}
+/* Music states are explicit; an absent MP3 is reported instead of silently failing. */
+.music-toggle{min-width:90px;cursor:pointer;transition:transform .16s,background .2s,box-shadow .2s}
+.music-toggle:active{scale:.94}.music-toggle.is-playing{background:#e9c968!important;color:#332543!important;box-shadow:0 0 0 3px #efd47b28,0 5px 16px #08051644}
+/* Python Code Lab */
+.open-python-compiler{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;margin-top:10px;padding:10px 12px;border:1px solid #cfc3ee;border-radius:10px;background:linear-gradient(135deg,#f3edff,#e5f2d8);color:#4b3d70;font-size:10px;font-weight:900;box-shadow:0 3px 0 #bdb0dc}
+.open-python-compiler span{font-size:16px}.open-python-compiler b{margin-left:auto;font-size:14px}
+.compiler-dialog{width:min(1120px,96vw);height:min(800px,91dvh);max-width:none;max-height:none;margin:auto;padding:0;border:1px solid #8a80a9;border-radius:20px;background:#111627;color:#f7f4ff;box-shadow:0 30px 100px #05030eaa;overflow:hidden}
+.compiler-dialog::backdrop{background:#090713c9;backdrop-filter:blur(8px)}
+.compiler-shell{height:100%;display:flex;flex-direction:column;min-height:0}
+.compiler-header{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:19px 23px;background:linear-gradient(110deg,#292246,#18263a);border-bottom:1px solid #ffffff20}
+.compiler-kicker{font-size:8px;letter-spacing:1.6px;font-weight:900;color:#c8b3ff}
+.compiler-header h2{font:600 25px 'Fredoka';margin:4px 0;color:#fff}.compiler-header p{margin:0;color:#b7b4cb;font-size:10px}
+.compiler-header-actions{display:flex;align-items:center;gap:12px}
+.compiler-engine-status{font-size:9px;color:#e6d18a;padding:7px 10px;border-radius:20px;background:#ffffff10;white-space:nowrap}
+.compiler-engine-status[data-state=ready]{color:#b9efaa}.compiler-engine-status[data-state=error]{color:#ffaaa2}
+.compiler-close{width:36px;height:36px;border:1px solid #ffffff30;border-radius:50%;background:#ffffff12;color:#fff;font-size:22px}
+.compiler-workspace{display:grid;grid-template-columns:1.15fr .85fr;gap:0;flex:1;min-height:0}
+.compiler-editor-pane,.compiler-output-pane{display:flex;flex-direction:column;min-height:0;padding:16px}
+.compiler-editor-pane{border-right:1px solid #ffffff20}
+.compiler-pane-title,.compiler-output-heading{display:flex;align-items:center;gap:9px;color:#ddd8f0;font-size:10px;font-weight:900}
+.compiler-pane-title small{margin-left:auto;font-size:7px;letter-spacing:.8px;color:#858ba7}
+.editor-file-dot{width:8px;height:8px;border-radius:50%;background:#e7c768;box-shadow:0 0 10px #e7c76880}
+.python-code-editor{flex:1;min-height:220px;width:100%;resize:none;margin-top:12px;padding:17px;border:1px solid #39415b;border-radius:12px;outline:none;background:#0d1423;color:#e8edf9;font:13px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace;tab-size:4;white-space:pre;overflow:auto}
+.python-code-editor:focus{border-color:#a18ae9;box-shadow:0 0 0 3px #a18ae922}
+.compiler-editor-footer{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:9px;color:#8790a9;font-size:8px}
+.compiler-reset{border:0;background:transparent;color:#c9b6ff;font-size:9px;font-weight:800}
+.compiler-input-block{display:flex;flex-direction:column;gap:7px}
+.compiler-input-block label{font-size:9px;font-weight:900;color:#e6e0f4}
+.compiler-input-block label small{float:right;color:#8f96ae;font-weight:500}
+.python-program-input{height:62px;resize:vertical;padding:9px 11px;border:1px solid #39415b;border-radius:9px;background:#0d1423;color:#eff1fa;font:11px/1.5 ui-monospace,monospace;outline:none}
+.compiler-run-row{display:flex;align-items:center;gap:12px;margin:12px 0}
+.compiler-run{padding:10px 17px;border:0;border-radius:9px;background:linear-gradient(135deg,#d7ef79,#afd65b);color:#28351e;font-size:10px;font-weight:900;box-shadow:0 4px 0 #71943d}
+.compiler-run:disabled{opacity:.45;cursor:wait}.compiler-run span{font-size:11px;margin-right:5px}
+.compiler-run-row>span{font-size:8px;color:#959bb1}
+.compiler-output-heading{justify-content:space-between;margin:9px 0}
+.compiler-output-heading span:first-child{letter-spacing:1.2px}
+.compiler-output{flex:1;min-height:110px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;margin:0;padding:15px;border:1px solid #35405b;border-radius:10px;background:#0a111d;color:#bde9a4;font:11px/1.65 ui-monospace,SFMono-Regular,Menlo,monospace}
+.compiler-footer{display:flex;justify-content:space-between;gap:12px;padding:10px 17px;border-top:1px solid #ffffff18;color:#848ba5;font-size:8px;background:#151d2e}
+@media(max-width:760px){.compiler-dialog{width:100vw;height:100dvh;border-radius:0}.compiler-header{padding:14px}.compiler-workspace{grid-template-columns:1fr;grid-template-rows:minmax(210px,1fr) auto;overflow:auto}.compiler-editor-pane{border-right:0;border-bottom:1px solid #ffffff20}.python-code-editor{min-height:200px}.compiler-output-pane{min-height:290px}.compiler-footer{font-size:7px}}
