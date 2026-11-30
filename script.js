@@ -63,19 +63,21 @@
       title: "First Steps", kind: "Concept", unlocked: true, xp: "+40 XP",
       description: "Meet Python, send messages to the screen, and run your very first program.",
       topics: ["What Python is", "print() and text", "Your first program"],
-      briefing: "Your first mission is to make Python speak. You will meet the print() function, display text, and understand how a simple Python file runs.",
+      briefing: "Your first mission is to make Python speak. You will meet print(), display text, and understand how a simple Python file runs.",
       challengeTitle: "Send a welcome message",
-      challengePrompt: "Write a Python program that prints exactly the welcome message shown in the output target.",
-      expectedOutput: "Hello, ByteQuest!"
+      challengePrompt: "Write a program that displays this exact message. Use print() to show it in the terminal.",
+      expectedOutput: "Hello, ByteQuest!",
+      tests: [{ name: "Welcome message", stdin: "", expectedOutput: "Hello, ByteQuest!" }]
     },
     2: {
       title: "Variable Village", kind: "Concept", unlocked: false, xp: "+50 XP",
       description: "Give information a name and learn how programs remember values.",
       topics: ["Creating variables", "Naming values", "Updating stored information"],
-      briefing: "Learn how to store and update information using variables. This level unlocks after First Steps.",
+      briefing: "Learn how to store and update information using variables.",
       challengeTitle: "Welcome the hero",
-      challengePrompt: 'Create a variable named hero containing "BYTE", then use it to print the welcome message.',
-      expectedOutput: "Welcome, BYTE!"
+      challengePrompt: "Create a variable named hero and store the text BYTE in it. Then use that variable to display the welcome message shown below.",
+      expectedOutput: "Welcome, BYTE!",
+      tests: [{ name: "Hero welcome", stdin: "", expectedOutput: "Welcome, BYTE!" }]
     },
     3: {
       title: "Data Type Grove", kind: "Concept", unlocked: false, xp: "+50 XP",
@@ -83,17 +85,27 @@
       topics: ["Strings", "Integers and floats", "Booleans", "Type conversion"],
       briefing: "Discover how text, whole numbers, decimal numbers and true/false values behave.",
       challengeTitle: "Turn text into a number",
-      challengePrompt: 'The value "12" is text. Convert it to an integer, add 8, and print the result.',
-      expectedOutput: "20"
+      challengePrompt: "Read a whole number from input. Convert it from text into an integer, add 8, and print the result.",
+      expectedOutput: "20",
+      tests: [
+        { name: "Positive number", stdin: "12", expectedOutput: "20" },
+        { name: "Zero", stdin: "0", expectedOutput: "8" },
+        { name: "Another value", stdin: "25", expectedOutput: "33" }
+      ]
     },
     4: {
       title: "Operator Outpost", kind: "Challenge", unlocked: false, xp: "+60 XP",
       description: "Use operators to calculate, compare and combine values.",
       topics: ["Arithmetic operators", "Comparison operators", "Logical operators"],
-      briefing: "Put your values to work with calculations and comparisons. This stop builds on variables and data types.",
+      briefing: "Put your values to work with calculations and comparisons.",
       challengeTitle: "Calculate the crystal cost",
-      challengePrompt: "A crystal costs 7 coins. Create price and quantity variables for 4 crystals, then print the total cost.",
-      expectedOutput: "28"
+      challengePrompt: "The program will receive two input lines: the price of one crystal, followed by the quantity. Read both values, multiply them, and print the total cost.",
+      expectedOutput: "28",
+      tests: [
+        { name: "Four crystals", stdin: "7\n4", expectedOutput: "28" },
+        { name: "Five crystals", stdin: "3\n5", expectedOutput: "15" },
+        { name: "Two crystals", stdin: "12\n2", expectedOutput: "24" }
+      ]
     },
     5: {
       title: "Condition Caverns", kind: "Concept", unlocked: false, xp: "+60 XP",
@@ -101,17 +113,27 @@
       topics: ["if statements", "else and elif", "Combining conditions"],
       briefing: "Guide your program through branching paths by checking conditions and choosing what happens next.",
       challengeTitle: "Open the mountain gate",
-      challengePrompt: "Check whether key equals 42. Print Door unlocked when it does, otherwise print Try again.",
-      expectedOutput: "Door unlocked"
+      challengePrompt: "Read the key number from input. If it equals 42, print Door unlocked. For any other number, print Try again.",
+      expectedOutput: "Door unlocked",
+      tests: [
+        { name: "Correct key", stdin: "42", expectedOutput: "Door unlocked" },
+        { name: "Wrong key", stdin: "7", expectedOutput: "Try again" },
+        { name: "Zero key", stdin: "0", expectedOutput: "Try again" }
+      ]
     },
     6: {
       title: "Looping River", kind: "Mini-game", unlocked: false, xp: "+70 XP",
       description: "Repeat actions without writing the same instruction over and over.",
       topics: ["for loops", "while loops", "Loop ranges", "Avoiding endless loops"],
-      briefing: "Help BYTE cross the river by repeating actions with for and while loops.",
+      briefing: "Help BYTE cross the river by repeating actions with for loops.",
       challengeTitle: "Count the stepping stones",
-      challengePrompt: "Use a for loop to print the numbers 1 through 5, one number on each line.",
-      expectedOutput: "1\n2\n3\n4\n5"
+      challengePrompt: "Read a whole number n. Use a loop to print every number from 1 up to n, with one number on each line.",
+      expectedOutput: "1\n2\n3",
+      tests: [
+        { name: "Three stones", stdin: "3", expectedOutput: "1\n2\n3" },
+        { name: "Five stones", stdin: "5", expectedOutput: "1\n2\n3\n4\n5" },
+        { name: "One stone", stdin: "1", expectedOutput: "1" }
+      ]
     },
     7: {
       title: "Function Fortress", kind: "Concept", unlocked: false, xp: "+80 XP",
@@ -119,20 +141,30 @@
       topics: ["Defining functions", "Parameters", "Return values", "Reusing code"],
       briefing: "Create your own tools with functions, pass in information, and return useful results.",
       challengeTitle: "Build a doubling spell",
-      challengePrompt: "Write a function named double that returns a number multiplied by 2. Call it with 6 and print the result.",
-      expectedOutput: "12"
+      challengePrompt: "Read an integer from input. Define a function named double that accepts a number and returns that number multiplied by 2. Call your function and print the returned value.",
+      expectedOutput: "12",
+      tests: [
+        { name: "Double six", stdin: "6", expectedOutput: "12" },
+        { name: "Double negative three", stdin: "-3", expectedOutput: "-6" },
+        { name: "Double zero", stdin: "0", expectedOutput: "0" },
+        { name: "Double eleven", stdin: "11", expectedOutput: "22" }
+      ]
     },
     8: {
       title: "The Guardian's Gate", kind: "Chapter Boss", unlocked: false, xp: "BOSS REWARD",
       description: "Face the guardian with a coding challenge that combines the skills from this chapter.",
       topics: ["Variables and data types", "Conditions and operators", "Loops and functions"],
-      briefing: "The guardian's challenge will combine the concepts from the whole chapter. Clear the earlier levels to unlock the arena.",
+      briefing: "The guardian's challenge combines the concepts from the whole chapter.",
       challengeTitle: "Guardian challenge: sum the even crystals",
-      challengePrompt: "Use a loop and an if statement to add only the even numbers in the list, then print the total. The list is [4, 7, 2, 9, 6].",
-      expectedOutput: "12"
+      challengePrompt: "The input contains a line of whole numbers separated by spaces. Use a loop and an if statement to add only the even numbers, then print the total. Do not hard-code the sample numbers.",
+      expectedOutput: "12",
+      tests: [
+        { name: "Mixed crystals", stdin: "4 7 2 9 6", expectedOutput: "12" },
+        { name: "Only odd crystals", stdin: "1 3 5 7", expectedOutput: "0" },
+        { name: "All even crystals", stdin: "2 8 10", expectedOutput: "20" }
+      ]
     }
   };
-
   const readProgress = () => {
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
@@ -504,8 +536,12 @@
   document.querySelectorAll("[data-python-level]").forEach(node => {
     node.addEventListener("click", () => {
       const levelNumber = Number(node.dataset.pythonLevel);
-      renderPythonLevel(levelNumber);
-      focusPythonMapNode(levelNumber);
+      if (isPythonLevelUnlocked(levelNumber)) {
+        openPythonCodeLab(levelNumber);
+      } else {
+        renderPythonLevel(levelNumber);
+        focusPythonMapNode(levelNumber);
+      }
     });
   });
 
@@ -618,30 +654,43 @@
 
 
     const pythonConceptExplanations = {
-    1: ["print()", "print() displays information on the screen. Text inside quotes is treated as text, and each print() call normally starts a new line."],
-    2: ["Variables", "A variable is a named place to store a value. Assign with =, then use the variable name later. Strings are text surrounded by quotes."],
-    3: ["Types and int()", "Values have types. int() converts suitable text or numbers into a whole number, allowing arithmetic instead of text handling."],
-    4: ["Arithmetic operators", "Arithmetic operators calculate values. * multiplies; + adds; / divides; // gives whole-number division; % gives a remainder."],
-    5: ["if / else", "if checks a condition. If it is true, the indented block runs; otherwise, the else block runs. == compares values."],
-    6: ["for and range()", "A for loop repeats its indented block for each item. range(start, stop) includes start but stops before stop, so range(1, 6) produces 1 through 5."],
-    7: ["def and return", "def creates a function. Parameters receive values when it is called; return sends a result back to the caller."],
-    8: ["Combining loops, if and += ", "The loop visits each item, if filters for even values, and += adds each qualifying value to the running total. % checks the remainder."]
+    1: ["print()", "print() displays information in the terminal. Put text inside quotation marks, then place it inside the parentheses. Each print() call normally moves to a new line."],
+    2: ["Variables", "A variable is a name that refers to a value. Use = to assign a value, then use the variable name wherever you need that value. Text values need quotation marks."],
+    3: ["input() and int()", "input() pauses the program and reads what the learner types as text. int() converts suitable digit text into a whole number, so you can do arithmetic with it."],
+    4: ["int(), input() and *", "input() reads each line as text. int() converts the text into a whole number. The * operator multiplies the price by the quantity."],
+    5: ["if, else and ==", "if checks whether a condition is true. == compares two values. The indented block under if runs when they match; else runs when they do not."],
+    6: ["for loops and range()", "A for loop repeats an indented block. range(1, n + 1) produces numbers starting at 1 and stops just before n + 1, so n is included."],
+    7: ["def, parameters and return", "def creates a reusable function. A parameter is the input name inside the parentheses. return sends a result back to the line that called the function."],
+    8: ["split(), int(), for, if and +=", "split() separates a line of text into pieces. int() converts each piece into a number. A for loop visits each number, if checks whether it is even using %, and += adds matching values to a running total."]
   };
+
   function populateCompilerMission(levelNumber) {
     const level = pythonLevels[levelNumber];
     const explanation = pythonConceptExplanations[levelNumber] || ["Python concepts", level.briefing];
+    const firstTest = level.tests[0];
+    byId("compilerMissionLevel").textContent = "LEVEL " + String(levelNumber).padStart(2, "0") + " · " + level.kind.toUpperCase();
     byId("compilerMissionTitle").textContent = level.challengeTitle;
     byId("compilerMissionPrompt").textContent = level.challengePrompt;
-    byId("compilerExpectedOutput").textContent = level.expectedOutput;
+    byId("compilerExpectedInput").textContent = firstTest.stdin || "No input required";
+    byId("compilerExpectedOutput").textContent = firstTest.expectedOutput;
+    byId("compilerTestCount").textContent = level.tests.length + (level.tests.length === 1 ? " test case" : " test cases");
     byId("compilerConceptTitle").textContent = explanation[0];
     byId("compilerConceptExplanation").textContent = explanation[1];
     pythonCodeEditor.value = "";
     pythonProgramInput.value = "";
-    pythonProgramOutput.textContent = "Your program output will appear here.";
-    compilerJudgeFeedback.textContent = "Run your solution to check it against the expected output.";
+    pythonProgramOutput.textContent = "Your program output and test results will appear here.";
+    compilerJudgeFeedback.textContent = "Write your solution, then run it against the mission's test cases.";
     compilerJudgeFeedback.dataset.state = "idle";
     compilerExecutionTime.textContent = "";
     compilerRunHint.textContent = pythonWorkerReady ? "Ready to run" : "Loading Python runtime…";
+  }
+
+  function openPythonCodeLab(levelNumber) {
+    if (!isPythonLevelUnlocked(levelNumber)) return;
+    renderPythonLevel(levelNumber);
+    populateCompilerMission(levelNumber);
+    if (!pythonCompilerDialog.open) pythonCompilerDialog.showModal();
+    startPythonEngine();
   }
 
   // Real Python execution in a dedicated Worker via Pyodide.
@@ -680,7 +729,7 @@
           pythonWorkerReady = true;
           runPythonCodeButton.disabled = false;
           setPythonEngineStatus("Python ready", "ready");
-          pythonProgramOutput.textContent = "Python is ready. Press Run code to execute your program.";
+          pythonProgramOutput.textContent = "Python is ready. Write your solution and press Run tests.";
           return;
         }
         if (message.type === "load-error") {
@@ -691,39 +740,54 @@
           pythonWorkerReady = false;
           return;
         }
-        if (message.type === "result") {
+        if (message.type === "test-results") {
           window.clearTimeout(pythonRunTimer);
           pythonRunTimer = null;
           runPythonCodeButton.disabled = false;
-          const parts = [];
-          if (message.stdout) parts.push(message.stdout);
-          if (message.stderr) parts.push("STDERR\n" + message.stderr);
-          if (message.error) parts.push("ERROR\n" + message.error);
-          pythonProgramOutput.textContent = parts.length ? parts.join("\n") : "(Program finished with no printed output.)";
+
+          const results = Array.isArray(message.results) ? message.results : [];
+          const formatValue = value => value === "" ? "(no output)" : String(value);
+          const report = results.map(result => {
+            const status = result.error ? "ERROR" : (result.passed === null ? "MANUAL RUN" : (result.passed ? "PASS" : "FAIL"));
+            const lines = ["[" + status + "] " + result.name];
+            if (result.stdin) lines.push("Input: " + result.stdin.replace(/\n/g, " ↵ "));
+            if (result.expectedOutput !== null && result.expectedOutput !== undefined) lines.push("Expected: " + formatValue(result.expectedOutput));
+            lines.push("Your output: " + formatValue(result.stdout));
+            if (result.stderr) lines.push("Stderr: " + result.stderr);
+            if (result.error) lines.push("Error: " + result.error);
+            return lines.join("\n");
+          });
+          pythonProgramOutput.textContent = report.join("\n\n") || "The runner returned no test results.";
           compilerExecutionTime.textContent = Number.isFinite(message.elapsed) ? message.elapsed + " ms" : "";
-          const exercise = pythonLevels[selectedPythonLevel];
-          if (message.error) {
-            compilerRunHint.textContent = "Execution finished with an error";
-            compilerJudgeFeedback.textContent = "Python reported an error. Fix the code and run it again.";
-            compilerJudgeFeedback.dataset.state = "fail";
-          } else {
-            const normalizeOutput = value => String(value || "").replace(/\r\n/g, "\n").replace(/\s+$/g, "");
-            const passed = Boolean(exercise && normalizeOutput(message.stdout) === normalizeOutput(exercise.expectedOutput));
-            compilerRunHint.textContent = passed ? "Mission passed!" : "Execution finished";
-            compilerJudgeFeedback.textContent = passed
-              ? "✓ Mission complete — your output matches the target for " + exercise.challengeTitle + "."
-              : "Not quite yet. Compare your program output with the mission target on the map, then try again.";
-            compilerJudgeFeedback.dataset.state = passed ? "pass" : "fail";
-            if (passed && exercise && !completedPythonLevels.includes(selectedPythonLevel)) {
-              completedPythonLevels.push(selectedPythonLevel);
-              completedPythonLevels.sort((a, b) => a - b);
-              try { localStorage.setItem(PYTHON_LEVELS_STORAGE_KEY, JSON.stringify(completedPythonLevels)); }
-              catch { /* current-session unlocks still work */ }
-              refreshPythonLevelProgress();
-              byId("levelPanelNote").textContent = selectedPythonLevel < 8
-                ? "Mission cleared! Your progress is saved and the next level is unlocked."
-                : "Chapter cleared! You defeated the Guardian's coding challenge.";
-            }
+
+          const hasError = results.some(result => Boolean(result.error));
+          if (message.manual) {
+            compilerRunHint.textContent = "Manual run complete";
+            compilerJudgeFeedback.textContent = "Your code executed with custom input. This manual run is not scored; clear the custom input and run again to check all official test cases.";
+            compilerJudgeFeedback.dataset.state = "idle";
+            return;
+          }
+
+          const passedCount = results.filter(result => result.passed === true).length;
+          const totalCount = pythonLevels[selectedPythonLevel].tests.length;
+          const allPassed = !hasError && passedCount === totalCount && results.length === totalCount;
+          compilerRunHint.textContent = passedCount + " / " + totalCount + " tests passed";
+          compilerJudgeFeedback.textContent = allPassed
+            ? "✓ All " + totalCount + " test cases passed. This mission is complete!"
+            : (hasError
+              ? "Your program raised an error. Read the error in the terminal, fix your code, and run the tests again."
+              : passedCount + " of " + totalCount + " tests passed. Check the failing case details in the terminal and try again.");
+          compilerJudgeFeedback.dataset.state = allPassed ? "pass" : "fail";
+
+          if (allPassed && !completedPythonLevels.includes(selectedPythonLevel)) {
+            completedPythonLevels.push(selectedPythonLevel);
+            completedPythonLevels.sort((a, b) => a - b);
+            try { localStorage.setItem(PYTHON_LEVELS_STORAGE_KEY, JSON.stringify(completedPythonLevels)); }
+            catch { /* current-session unlocks still work */ }
+            refreshPythonLevelProgress();
+            byId("levelPanelNote").textContent = selectedPythonLevel < 8
+              ? "Mission cleared! Your progress is saved and the next level is unlocked."
+              : "Chapter cleared! You defeated the Guardian's coding challenge.";
           }
         }
       };
@@ -743,11 +807,7 @@
     }
   }
 
-  byId("openPythonCompiler").addEventListener("click", () => {
-    populateCompilerMission(selectedPythonLevel);
-    if (!pythonCompilerDialog.open) pythonCompilerDialog.showModal();
-    startPythonEngine();
-  });
+  byId("openPythonCompiler").addEventListener("click", () => openPythonCodeLab(selectedPythonLevel));
   byId("closePythonCompiler").addEventListener("click", () => pythonCompilerDialog.close());
   pythonCompilerDialog.addEventListener("click", event => {
     if (event.target === pythonCompilerDialog) pythonCompilerDialog.close();
@@ -755,18 +815,34 @@
   byId("resetPythonCode").addEventListener("click", () => {
     pythonCodeEditor.value = "";
     pythonProgramInput.value = "";
-    pythonProgramOutput.textContent = "Editor cleared. Write your own solution, then press Run code.";
-    compilerJudgeFeedback.textContent = "Run your code to check it against this mission's output target.";
+    pythonProgramOutput.textContent = "Editor cleared. Write your own solution, then run it again.";
+    compilerJudgeFeedback.textContent = "Write your solution and run the official tests.";
     compilerJudgeFeedback.dataset.state = "idle";
     compilerExecutionTime.textContent = "";
   });
   runPythonCodeButton.addEventListener("click", () => {
     if (!pythonWorker || !pythonWorkerReady || runPythonCodeButton.disabled) return;
+    const source = pythonCodeEditor.value.trim();
+    if (!source) {
+      pythonProgramOutput.textContent = "No code to run. Write your own Python solution in the editor first.";
+      compilerJudgeFeedback.textContent = "The editor is empty. Add your code before running the tests.";
+      compilerJudgeFeedback.dataset.state = "fail";
+      return;
+    }
+
+    const customInput = pythonProgramInput.value;
+    const manual = customInput.length > 0;
+    const tests = manual
+      ? [{ name: "Custom input", stdin: customInput, expectedOutput: null, manual: true }]
+      : pythonLevels[selectedPythonLevel].tests;
+
     runPythonCodeButton.disabled = true;
-    pythonProgramOutput.textContent = "Running your Python program…";
-    compilerRunHint.textContent = "Executing…";
+    pythonProgramOutput.textContent = manual
+      ? "Running your code with the custom input…"
+      : "Running your code against " + tests.length + " test cases…";
+    compilerRunHint.textContent = "Executing tests…";
     compilerExecutionTime.textContent = "";
-    pythonWorker.postMessage({ type: "run", code: pythonCodeEditor.value, stdin: pythonProgramInput.value });
+    pythonWorker.postMessage({ type: "run-tests", code: source, tests, manual });
     pythonRunTimer = window.setTimeout(() => {
       pythonWorker?.terminate();
       pythonWorker = null;
@@ -775,7 +851,6 @@
       setPythonEngineStatus("Execution timed out", "error");
       pythonProgramOutput.textContent = "Execution stopped after 30 seconds. Check for an accidental infinite loop. Reopen Code Lab to restart Python.";
       compilerExecutionTime.textContent = "30,000 ms limit";
-      startPythonEngine();
     }, 30000);
   });
 

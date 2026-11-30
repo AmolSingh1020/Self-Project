@@ -669,3 +669,41 @@ button:focus-visible{outline:3px solid #d8f36a;outline-offset:3px}
 .compiler-judge-feedback[data-state=fail]{font-weight:700}
 @media(max-width:900px){.compiler-workspace-v2{grid-template-columns:1fr;grid-template-rows:minmax(250px,.75fr) minmax(400px,1.25fr);overflow:auto}.compiler-mission-pane{border-right:0;border-bottom:1px solid #ffffff20}.compiler-mission-box,.compiler-explanation-box{min-height:130px}}
 @media(max-width:760px){.compiler-workspace-v2{grid-template-rows:minmax(230px,.7fr) minmax(480px,1.3fr)}}
+
+/* Mission-first Code Lab: clearer task, BYTE concept coach, and multi-case terminal. */
+.compiler-workspace-v2{grid-template-columns:minmax(320px,.92fr) minmax(420px,1.08fr)}
+.compiler-mission-pane{gap:12px;padding:16px;background:#151d2e}
+.compiler-mission-box{flex:1.15;min-height:250px;padding:18px;background:linear-gradient(150deg,#202b42,#171f33);border-color:#4a5471}
+.compiler-mission-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.compiler-mission-kicker{font-size:9px;letter-spacing:1.1px;font-weight:900;color:#d8c5ff}
+.compiler-test-count{font-size:8px;font-weight:800;color:#b9edaa;background:#a4da8c18;border:1px solid #a4da8c40;padding:5px 8px;border-radius:20px;white-space:nowrap}
+.compiler-mission-level{display:inline-block;margin-top:12px;color:#a9b1cb;font-size:8px;font-weight:900;letter-spacing:1.3px}
+.compiler-mission-box h3{font-size:22px;margin:6px 0 13px}
+.compiler-instruction-block{padding:12px 13px;border:1px solid #ffffff18;background:#ffffff08;border-radius:11px}
+.compiler-instruction-block>span,.compiler-sample-label{display:block;color:#c9b8f7;font-size:8px;font-weight:900;letter-spacing:1.1px;margin-bottom:7px}
+.compiler-instruction-block p{font-size:12px;line-height:1.7;color:#f0edf8;white-space:pre-line;margin:0}
+.compiler-sample-block{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:9px;margin-top:12px}
+.compiler-sample-block>div{padding:10px 11px;background:#0c1422;border:1px solid #3b4560;border-radius:9px;min-width:0}
+.compiler-sample-block pre{margin:0;color:#c8f0ad;font:11px/1.55 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.compiler-judge-note{margin:10px 0 0;color:#9da6bf;font-size:9px;line-height:1.5}
+.compiler-explanation-box{flex:.85;min-height:160px;padding:16px;background:linear-gradient(140deg,#292246,#1c2538);border-color:#594d79}
+.compiler-byte-guide{display:flex;align-items:flex-start;gap:12px;margin-top:13px}
+.compiler-byte-mascot{display:grid;place-items:center;width:60px;height:60px;flex:0 0 60px;border-radius:18px;background:linear-gradient(145deg,#d5ed9b,#a8d36f);font-size:38px;box-shadow:inset 0 -4px 0 #709b4a}
+.compiler-byte-speech{position:relative;flex:1;min-width:0;padding:11px 12px;border-radius:12px;background:#ffffff0d;border:1px solid #ffffff18}
+.compiler-byte-speech:before{content:"";position:absolute;left:-6px;top:17px;width:10px;height:10px;background:#24233a;border-left:1px solid #ffffff18;border-bottom:1px solid #ffffff18;transform:rotate(45deg)}
+.compiler-byte-speech strong{display:block;color:#fff;font:600 15px Fredoka;margin-bottom:5px}
+.compiler-byte-speech p{margin:0;color:#d0cbe0;font-size:10px;line-height:1.65}
+.compiler-editor-pane-v2{overflow:auto}
+.compiler-editor-pane-v2 .python-code-editor{flex:1;min-height:210px}
+.compiler-editor-pane-v2 .compiler-output{min-height:150px;max-height:260px;flex:none;color:#e4ecff}
+.compiler-judge-feedback[data-state=pass]{font-weight:800}
+.compiler-judge-feedback[data-state=fail]{font-weight:700}
+@media(max-width:900px){
+ .compiler-workspace-v2{grid-template-columns:1fr;grid-template-rows:minmax(320px,.92fr) minmax(460px,1.08fr);overflow:auto}
+ .compiler-mission-pane{border-right:0;border-bottom:1px solid #ffffff20}
+ .compiler-mission-box,.compiler-explanation-box{min-height:135px}
+}
+@media(max-width:760px){
+ .compiler-workspace-v2{grid-template-rows:minmax(310px,.8fr) minmax(500px,1.2fr)}
+ .compiler-sample-block{grid-template-columns:1fr 1fr}
+}

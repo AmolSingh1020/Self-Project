@@ -406,18 +406,31 @@
       </header>
       <div class="compiler-workspace compiler-workspace-v2">
         <section class="compiler-mission-pane">
-          <article class="compiler-mission-box"><div class="compiler-pane-title">📜 MISSION <small>WHAT TO DO</small></div><h3 id="compilerMissionTitle">Mission</h3><p id="compilerMissionPrompt">Select a mission from Python Peaks.</p><div class="compiler-expected"><span>EXPECTED OUTPUT</span><pre id="compilerExpectedOutput"></pre></div></article>
-          <article class="compiler-explanation-box"><div class="compiler-pane-title">💡 LEARN THE CONCEPT</div><h3 id="compilerConceptTitle">About this concept</h3><p id="compilerConceptExplanation">Learn what the Python tools in this mission do before or after trying the code.</p></article>
+          <article class="compiler-mission-box">
+            <div class="compiler-mission-top"><span class="compiler-mission-kicker">📜 YOUR CODING MISSION</span><span id="compilerTestCount" class="compiler-test-count">1 test case</span></div>
+            <span id="compilerMissionLevel" class="compiler-mission-level">LEVEL 01 · CONCEPT</span>
+            <h3 id="compilerMissionTitle">Your mission</h3>
+            <div class="compiler-instruction-block"><span>YOUR TASK</span><p id="compilerMissionPrompt">Select a level to see its coding task.</p></div>
+            <div class="compiler-sample-block">
+              <div><span class="compiler-sample-label">SAMPLE INPUT</span><pre id="compilerExpectedInput">No input required</pre></div>
+              <div><span class="compiler-sample-label">EXPECTED OUTPUT</span><pre id="compilerExpectedOutput">Hello, ByteQuest!</pre></div>
+            </div>
+            <p class="compiler-judge-note">Your solution is checked against the mission's test cases, not just the sample shown here.</p>
+          </article>
+          <article class="compiler-explanation-box">
+            <div class="compiler-pane-title">💡 LEARN THE CONCEPT <small>BYTE EXPLAINS</small></div>
+            <div class="compiler-byte-guide"><div class="compiler-byte-mascot" aria-hidden="true">🐸</div><div class="compiler-byte-speech"><strong id="compilerConceptTitle">About this concept</strong><p id="compilerConceptExplanation">BYTE will explain the Python tools used in this mission.</p></div></div>
+          </article>
         </section>
         <section class="compiler-editor-pane compiler-editor-pane-v2">
           <div class="compiler-pane-title"><span class="editor-file-dot"></span> main.py <small>PYTHON 3 · BROWSER RUNTIME</small></div>
           <textarea id="pythonCodeEditor" class="python-code-editor" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Python source code" placeholder="Start writing your Python solution here..."></textarea>
-          <div class="compiler-editor-footer"><span>Write your solution, then run it.</span><button id="resetPythonCode" class="compiler-reset" type="button">Clear editor</button></div>
-          <div class="compiler-input-block"><label for="pythonProgramInput">Program input <small>One line per input() call</small></label><textarea id="pythonProgramInput" class="python-program-input" spellcheck="false" placeholder="Optional input for input()"></textarea></div>
-          <div class="compiler-run-row"><button id="runPythonCode" class="compiler-run" type="button" disabled><span>▶</span> Run code</button><span id="compilerRunHint">Loading Python runtime…</span></div>
-          <div class="compiler-output-heading"><span>YOUR OUTPUT</span><span id="compilerExecutionTime"></span></div>
-          <pre class="compiler-output" id="pythonProgramOutput" aria-live="polite">Your program output will appear here.</pre>
-          <div class="compiler-judge-feedback" id="compilerJudgeFeedback" role="status" aria-live="polite">Run your solution to check it against the expected output.</div>
+          <div class="compiler-editor-footer"><span>Write your own solution. No starter answer is provided.</span><button id="resetPythonCode" class="compiler-reset" type="button">Clear editor</button></div>
+          <div class="compiler-input-block"><label for="pythonProgramInput">Custom input <small>Optional · blank runs all mission tests</small></label><textarea id="pythonProgramInput" class="python-program-input" spellcheck="false" placeholder="Enter custom input for a manual run, or leave blank for the test suite"></textarea></div>
+          <div class="compiler-run-row"><button id="runPythonCode" class="compiler-run" type="button" disabled><span>▶</span> Run tests</button><span id="compilerRunHint">Loading Python runtime…</span></div>
+          <div class="compiler-output-heading"><span>TERMINAL · TEST RESULTS</span><span id="compilerExecutionTime"></span></div>
+          <pre class="compiler-output" id="pythonProgramOutput" aria-live="polite">Your program output and test results will appear here.</pre>
+          <div class="compiler-judge-feedback" id="compilerJudgeFeedback" role="status" aria-live="polite">Write your solution, then run it against the mission's test cases.</div>
         </section>
       </div>
       <footer class="compiler-footer"><span>Powered by Pyodide · Python running locally in your browser</span><span>Your code is not sent to a server.</span></footer>
