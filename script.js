@@ -125,6 +125,45 @@
   let activeChallenge = "loop";
 
   const byId = id => document.getElementById(id);
+
+  // Global button feedback: a short synthetic pop and a visible ripple for every button.
+  let clickAudioContext = null;
+  function playButtonPop() {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    try {
+      clickAudioContext = clickAudioContext || new AudioCtx();
+      if (clickAudioContext.state === "suspended") clickAudioContext.resume();
+      const now = clickAudioContext.currentTime;
+      const osc = clickAudioContext.createOscillator();
+      const gain = clickAudioContext.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(620, now);
+      osc.frequency.exponentialRampToValueAtTime(260, now + 0.075);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.065, now + 0.009);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.105);
+      osc.connect(gain); gain.connect(clickAudioContext.destination);
+      osc.start(now); osc.stop(now + 0.11);
+    } catch { /* sound is an enhancement; button action still works */ }
+  }
+  document.addEventListener("click", event => {
+    const button = event.target.closest("button");
+    if (!button || button.disabled) return;
+    playButtonPop();
+    button.classList.remove("button-pop");
+    void button.offsetWidth;
+    button.classList.add("button-pop");
+    window.setTimeout(() => button.classList.remove("button-pop"), 260);
+    const rect = button.getBoundingClientRect();
+    const ripple = document.createElement("span");
+    ripple.className = "button-ripple";
+    ripple.style.left = (event.clientX - rect.left) + "px";
+    ripple.style.top = (event.clientY - rect.top) + "px";
+    button.append(ripple);
+    window.setTimeout(() => ripple.remove(), 520);
+  }, true);
+
   const saveProgress = () => {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
@@ -296,8 +335,13 @@
     const viewport = byId("pythonMapViewport");
     const node = document.querySelector('[data-python-level="' + levelNumber + '"]');
     if (!viewport || !node) return;
-    const target = Math.max(0, node.offsetTop - viewport.clientHeight * 0.38);
-    viewport.scrollTo({ top: target, behavior: "smooth" });
+    requestAnimationFrame(() => {
+      const viewRect = viewport.getBoundingClientRect();
+      const nodeRect = node.getBoundingClientRect();
+      const desiredY = viewRect.top + viewport.clientHeight * 0.48;
+      const delta = nodeRect.top - desiredY;
+      viewport.scrollTo({ top: Math.max(0, viewport.scrollTop + delta), behavior: "smooth" });
+    });
   }
 
   function enterPythonPeaks() {
@@ -498,8 +542,7 @@
   }
 
   function closeAdventurePicker() {
-    adventurePicker.hidden = true;
-    document.body.classList.remove("world-transition-active");
+    showIntro();
     rememberIntroSeen();
   }
 
