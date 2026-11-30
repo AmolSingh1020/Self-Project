@@ -57,6 +57,58 @@
     }
   };
 
+
+  const pythonLevels = {
+    1: {
+      title: "First Steps", kind: "Concept", unlocked: true, xp: "+40 XP",
+      description: "Meet Python, send messages to the screen, and run your very first program.",
+      topics: ["What Python is", "print() and text", "Your first program"],
+      briefing: "Your first mission is to make Python speak. You will meet the print() function, display text, and understand how a simple Python file runs."
+    },
+    2: {
+      title: "Variable Village", kind: "Concept", unlocked: false, xp: "+50 XP",
+      description: "Give information a name and learn how programs remember values.",
+      topics: ["Creating variables", "Naming values", "Updating stored information"],
+      briefing: "Learn how to store and update information using variables. This level unlocks after First Steps."
+    },
+    3: {
+      title: "Data Type Grove", kind: "Concept", unlocked: false, xp: "+50 XP",
+      description: "Explore the different kinds of values your programs can work with.",
+      topics: ["Strings", "Integers and floats", "Booleans", "Type conversion"],
+      briefing: "Discover how text, whole numbers, decimal numbers and true/false values behave."
+    },
+    4: {
+      title: "Operator Outpost", kind: "Challenge", unlocked: false, xp: "+60 XP",
+      description: "Use operators to calculate, compare and combine values.",
+      topics: ["Arithmetic operators", "Comparison operators", "Logical operators"],
+      briefing: "Put your values to work with calculations and comparisons. This stop builds on variables and data types."
+    },
+    5: {
+      title: "Condition Caverns", kind: "Concept", unlocked: false, xp: "+60 XP",
+      description: "Teach your program how to make decisions when the path splits.",
+      topics: ["if statements", "else and elif", "Combining conditions"],
+      briefing: "Guide your program through branching paths by checking conditions and choosing what happens next."
+    },
+    6: {
+      title: "Looping River", kind: "Mini-game", unlocked: false, xp: "+70 XP",
+      description: "Repeat actions without writing the same instruction over and over.",
+      topics: ["for loops", "while loops", "Loop ranges", "Avoiding endless loops"],
+      briefing: "Help BYTE cross the river by repeating actions with for and while loops."
+    },
+    7: {
+      title: "Function Fortress", kind: "Concept", unlocked: false, xp: "+80 XP",
+      description: "Build reusable blocks of code and bring your skills together.",
+      topics: ["Defining functions", "Parameters", "Return values", "Reusing code"],
+      briefing: "Create your own tools with functions, pass in information, and return useful results."
+    },
+    8: {
+      title: "The Guardian's Gate", kind: "Chapter Boss", unlocked: false, xp: "BOSS REWARD",
+      description: "Face the guardian with a coding challenge that combines the skills from this chapter.",
+      topics: ["Variables and data types", "Conditions and operators", "Loops and functions"],
+      briefing: "The guardian's challenge will combine the concepts from the whole chapter. Clear the earlier levels to unlock the arena."
+    }
+  };
+
   const readProgress = () => {
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
@@ -195,6 +247,89 @@
     }
   }
 
+
+  let pythonEntryTimer = null;
+  let selectedPythonLevel = 1;
+
+  function renderPythonLevel(levelNumber) {
+    const level = pythonLevels[levelNumber];
+    if (!level) return;
+    selectedPythonLevel = levelNumber;
+
+    document.querySelectorAll("[data-python-level]").forEach(node => {
+      node.classList.toggle("is-selected", Number(node.dataset.pythonLevel) === levelNumber);
+    });
+
+    const isBoss = level.kind === "Chapter Boss";
+    byId("selectedLevelNumber").textContent = isBoss ? "CHAPTER BOSS" : `LEVEL ${String(levelNumber).padStart(2, "0")} · ${level.kind.toUpperCase()}`;
+    byId("selectedLevelTitle").textContent = level.title;
+    byId("selectedLevelDescription").textContent = level.description;
+    byId("selectedLevelXP").textContent = level.xp.startsWith("+") ? `✨ ${level.xp}` : "⚔ BOSS REWARD";
+
+    const topicList = byId("selectedLevelTopics");
+    topicList.replaceChildren();
+    level.topics.forEach(topic => {
+      const item = document.createElement("li");
+      item.textContent = topic;
+      topicList.append(item);
+    });
+
+    const preview = byId("levelPreviewContent");
+    preview.hidden = true;
+    byId("levelPreviewText").textContent = level.briefing;
+
+    const action = byId("startPythonLevel");
+    action.disabled = !level.unlocked;
+    action.innerHTML = level.unlocked ? 'View briefing <span>→</span>' : 'Locked <span>🔒</span>';
+
+    const note = byId("levelPanelNote");
+    note.textContent = level.unlocked
+      ? "This is your starting level. Preview the mission briefing before the lesson."
+      : `Locked for now. Complete the earlier levels to reach ${level.title}.`;
+  }
+
+  function enterPythonPeaks() {
+    const entry = byId("pythonEntry");
+    const mapDialog = byId("pythonMapDialog");
+    if (pythonEntryTimer) window.clearTimeout(pythonEntryTimer);
+
+    entry.hidden = false;
+    entry.setAttribute("aria-hidden", "false");
+    document.body.classList.add("world-transition-active");
+
+    pythonEntryTimer = window.setTimeout(() => {
+      entry.hidden = true;
+      entry.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("world-transition-active");
+      if (!mapDialog.open) mapDialog.showModal();
+      byId("pythonMapViewport").scrollTop = 0;
+      renderPythonLevel(1);
+      pythonEntryTimer = null;
+    }, 1250);
+  }
+
+  document.querySelectorAll("[data-python-level]").forEach(node => {
+    node.addEventListener("click", () => renderPythonLevel(Number(node.dataset.pythonLevel)));
+  });
+
+  byId("closePythonMap").addEventListener("click", () => {
+    byId("pythonMapDialog").close();
+  });
+
+  byId("pythonMapDialog").addEventListener("click", event => {
+    if (event.target === byId("pythonMapDialog")) byId("pythonMapDialog").close();
+  });
+
+  byId("startPythonLevel").addEventListener("click", () => {
+    const level = pythonLevels[selectedPythonLevel];
+    if (!level || !level.unlocked) return;
+    const preview = byId("levelPreviewContent");
+    preview.hidden = !preview.hidden;
+    byId("startPythonLevel").innerHTML = preview.hidden
+      ? 'View briefing <span>→</span>'
+      : 'Hide briefing <span>↑</span>';
+  });
+
   document.querySelectorAll("[data-play]").forEach(button => {
     button.addEventListener("click", () => showChallenge(button.dataset.play));
   });
@@ -229,6 +364,10 @@
   const pathDialog = byId("pathDialog");
   document.querySelectorAll("[data-path]").forEach(button => {
     button.addEventListener("click", () => {
+      if (button.dataset.path === "python") {
+        enterPythonPeaks();
+        return;
+      }
       const world = worlds[button.dataset.path];
       if (!world) return;
       byId("pathDialogEmoji").textContent = world.emoji;
