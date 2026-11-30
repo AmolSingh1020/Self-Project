@@ -55,7 +55,7 @@ for _node in _nodes:
     if isinstance(_node, (ast.FunctionDef, ast.AsyncFunctionDef)):
         _function_defs.add(_node.name)
     _node_types.add(type(_node).__name__)
-    if isinstance(_node, ast.operator):
+    if isinstance(_node, (ast.operator, ast.cmpop, ast.unaryop, ast.boolop)):
         _operators.add(type(_node).__name__)
 
 _issues = []
