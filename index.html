@@ -47,11 +47,11 @@
           <p class="picker-subtitle">Every realm has something new to teach. How would you like to explore?</p>
           <div class="mode-options picker-modes" role="group" aria-label="Choose your goal">
             <button class="mode-option mode-learn" type="button" data-mode="learn" aria-pressed="false">
-              <span class="mode-art" aria-hidden="true"><span>📖</span><i>✦</i></span>
+              <span class="mode-art" aria-hidden="true"><span>📖</span><i>✦</i></span><span class="mode-frog" aria-hidden="true">🐸</span>
               <span class="mode-copy"><strong>LEARN</strong><small>Follow guided trails, unlock concepts and overcome chapter bosses.</small><b>START A NEW QUEST <span>↗</span></b></span>
             </button>
             <button class="mode-option mode-practice" type="button" data-mode="practice" aria-pressed="false">
-              <span class="mode-art" aria-hidden="true"><span>⚡</span><i>✧</i></span>
+              <span class="mode-art" aria-hidden="true"><span>⚡</span><i>✧</i></span><span class="mode-frog" aria-hidden="true">🐸</span>
               <span class="mode-copy"><strong>PRACTISE</strong><small>Choose your own challenge, revisit topics and sharpen your skills.</small><b>ENTER THE TRAINING GROUNDS <span>↗</span></b></span>
             </button>
           </div>
@@ -378,6 +378,7 @@
             <span class="panel-xp" id="selectedLevelXP">✨ +40 XP</span>
             <button class="level-start-button" id="startPythonLevel" type="button">Preview level <span>→</span></button>
           </div>
+          <button class="open-python-compiler" id="openPythonCompiler" type="button"><span>⌨</span> Open Python Code Lab <b>↗</b></button>
           <div class="level-preview-content" id="levelPreviewContent" hidden><strong>Mission briefing</strong><p id="levelPreviewText">Get comfortable with Python print() and run your first tiny program.</p></div><p class="level-panel-note" id="levelPanelNote">Your adventure begins here. Complete this level to unlock the next stop.</p>
         </aside>
       </div>
@@ -385,6 +386,31 @@
         <div class="map-legend"><span><i class="legend-current"></i> Current</span><span><i class="legend-locked"></i> Locked</span><span><i class="legend-boss">⚔</i> Boss</span></div>
         <span class="map-footer-brand">BYTEQUEST <b>×</b> PYTHON PEAKS</span>
       </footer>
+    </div>
+  </dialog>
+
+  <dialog class="compiler-dialog" id="pythonCompilerDialog" aria-labelledby="compilerTitle">
+    <div class="compiler-shell">
+      <header class="compiler-header">
+        <div><span class="compiler-kicker">BYTEQUEST · PYTHON PEAKS</span><h2 id="compilerTitle">Python Code Lab</h2><p>Write Python, run it, and inspect the exact output.</p></div>
+        <div class="compiler-header-actions"><span class="compiler-engine-status" id="pythonEngineStatus" data-state="loading">Python engine not loaded</span><button class="compiler-close" id="closePythonCompiler" type="button" aria-label="Close Code Lab">×</button></div>
+      </header>
+      <div class="compiler-workspace">
+        <section class="compiler-editor-pane">
+          <div class="compiler-pane-title"><span class="editor-file-dot"></span> main.py <small>PYTHON 3 · BROWSER RUNTIME</small></div>
+          <textarea id="pythonCodeEditor" class="python-code-editor" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Python source code">name = "Adventurer"
+print("Hello,", name + "!")
+print("Welcome to Python Peaks.")</textarea>
+          <div class="compiler-editor-footer"><span>Tip: use print() to display your results.</span><button id="resetPythonCode" class="compiler-reset" type="button">Reset example</button></div>
+        </section>
+        <section class="compiler-output-pane">
+          <div class="compiler-input-block"><label for="pythonProgramInput">Program input <small>One line per input() call</small></label><textarea id="pythonProgramInput" class="python-program-input" spellcheck="false" placeholder="Optional input for input()"></textarea></div>
+          <div class="compiler-run-row"><button id="runPythonCode" class="compiler-run" type="button" disabled><span>▶</span> Run code</button><span id="compilerRunHint">Loading Python runtime…</span></div>
+          <div class="compiler-output-heading"><span>OUTPUT</span><span id="compilerExecutionTime"></span></div>
+          <pre class="compiler-output" id="pythonProgramOutput" aria-live="polite">Your program output will appear here.</pre>
+        </section>
+      </div>
+      <footer class="compiler-footer"><span>Powered by Pyodide · Python running locally in your browser</span><span>Your code is not sent to a server.</span></footer>
     </div>
   </dialog>
 
