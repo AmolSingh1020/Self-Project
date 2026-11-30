@@ -379,6 +379,40 @@
 
   let pythonEntryTimer = null;
   let selectedPythonLevel = 1;
+  const PYTHON_LEVELS_STORAGE_KEY = "bytequest-python-levels-v1";
+  let completedPythonLevels = [];
+  try {
+    const savedLevels = JSON.parse(localStorage.getItem(PYTHON_LEVELS_STORAGE_KEY) || "[]");
+    if (Array.isArray(savedLevels)) completedPythonLevels = savedLevels.filter(level => Number.isInteger(level) && level >= 1 && level <= 8);
+  } catch { /* progress remains available for this visit */ }
+
+  function isPythonPracticeMode() {
+    try { return localStorage.getItem("bytequest-selected-mode-v1") === "practice"; }
+    catch { return false; }
+  }
+
+  function isPythonLevelUnlocked(levelNumber) {
+    return levelNumber === 1 || isPythonPracticeMode() || completedPythonLevels.includes(levelNumber - 1);
+  }
+
+  function refreshPythonLevelProgress() {
+    const totalLevels = Object.keys(pythonLevels).length;
+    const completedCount = completedPythonLevels.length;
+    byId("pythonMapProgress").textContent = `${completedCount} / ${totalLevels} levels`;
+    byId("pythonChapterProgress").style.width = `${(completedCount / totalLevels) * 100}%`;
+    document.querySelectorAll("[data-python-level]").forEach(node => {
+      const number = Number(node.dataset.pythonLevel);
+      const completed = completedPythonLevels.includes(number);
+      const unlocked = isPythonLevelUnlocked(number);
+      node.classList.toggle("is-locked", !unlocked);
+      node.classList.toggle("is-complete", completed);
+      node.classList.toggle("is-current", unlocked && !completed);
+      const status = node.querySelector(".level-node-status");
+      if (status && !status.textContent.includes("BOSS")) {
+        status.textContent = completed ? "CLEARED" : (number === 1 ? "START HERE" : "");
+      }
+    });
+  }
 
   function renderPythonLevel(levelNumber) {
     const level = pythonLevels[levelNumber];
@@ -389,9 +423,8 @@
       node.classList.toggle("is-selected", Number(node.dataset.pythonLevel) === levelNumber);
     });
 
-    let practiceMode = false;
-    try { practiceMode = localStorage.getItem("bytequest-selected-mode-v1") === "practice"; } catch { /* default to Learn */ }
-    const isUnlocked = level.unlocked || practiceMode;
+    const practiceMode = isPythonPracticeMode();
+    const isUnlocked = isPythonLevelUnlocked(levelNumber);
     const isBoss = level.kind === "Chapter Boss";
     byId("selectedLevelNumber").textContent = isBoss ? "CHAPTER BOSS" : `LEVEL ${String(levelNumber).padStart(2, "0")} · ${level.kind.toUpperCase()}`;
     byId("selectedLevelTitle").textContent = level.title;
@@ -422,11 +455,19 @@
     const action = byId("startPythonLevel");
     action.disabled = !isUnlocked;
     action.innerHTML = isUnlocked ? 'View briefing <span>→</span>' : 'Locked <span>🔒</span>';
+    const codeLabButton = byId("openPythonCompiler");
+    codeLabButton.disabled = !isUnlocked;
+    codeLabButton.innerHTML = isUnlocked
+      ? '<span>⌨</span> Solve this in Python Code Lab <b>↗</b>'
+      : '<span>🔒</span> Unlock this mission first';
 
     const note = byId("levelPanelNote");
-    note.textContent = isUnlocked
-      ? (practiceMode ? "Practice mode: this topic is open to explore. Preview its challenge briefing." : "This is your starting level. Preview the mission briefing before the lesson.")
-      : `Locked for now. Complete the earlier levels to reach ${level.title}.`;
+    note.textContent = completedPythonLevels.includes(levelNumber)
+      ? "Mission cleared! Your progress is saved. The next trail stop is now unlocked."
+      : (isUnlocked
+        ? (practiceMode ? "Practice mode: all chapter missions are open. Choose any challenge." : "Complete this coding mission to unlock the next stop.")
+        : `Locked for now. Complete the earlier levels to reach ${level.title}.`);
+    refreshPythonLevelProgress();
   }
 
 
@@ -593,6 +634,7 @@
   const runPythonCodeButton = byId("runPythonCode");
   const compilerRunHint = byId("compilerRunHint");
   const compilerExecutionTime = byId("compilerExecutionTime");
+  const compilerJudgeFeedback = byId("compilerJudgeFeedback");
   const starterPythonCode = pythonCodeEditor.value;
   let pythonWorker = null;
   let pythonWorkerReady = false;
@@ -647,13 +689,23 @@
             compilerJudgeFeedback.textContent = "Python reported an error. Fix the code and run it again.";
             compilerJudgeFeedback.dataset.state = "fail";
           } else {
-            const normalizeOutput = value => String(value || "").replace(/\\r\\n/g, "\\n").replace(/\\s+$/g, "");
+            const normalizeOutput = value => String(value || "").replace(/\r\n/g, "\n").replace(/\s+$/g, "");
             const passed = normalizeOutput(message.stdout) === normalizeOutput(exercise.expectedOutput);
             compilerRunHint.textContent = passed ? "Mission passed!" : "Execution finished";
             compilerJudgeFeedback.textContent = passed
               ? "✓ Mission complete — your output matches the target for " + exercise.challengeTitle + "."
               : "Not quite yet. Compare your program output with the mission target on the map, then try again.";
             compilerJudgeFeedback.dataset.state = passed ? "pass" : "fail";
+            if (passed && !completedPythonLevels.includes(selectedPythonLevel)) {
+              completedPythonLevels.push(selectedPythonLevel);
+              completedPythonLevels.sort((a, b) => a - b);
+              try { localStorage.setItem(PYTHON_LEVELS_STORAGE_KEY, JSON.stringify(completedPythonLevels)); }
+              catch { /* current-session unlocks still work */ }
+              refreshPythonLevelProgress();
+              byId("levelPanelNote").textContent = selectedPythonLevel < 8
+                ? "Mission cleared! Your progress is saved and the next level is unlocked."
+                : "Chapter cleared! You defeated the Guardian's coding challenge.";
+            }
           }
         }
       };
