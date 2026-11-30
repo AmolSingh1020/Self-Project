@@ -146,6 +146,106 @@
 
   <footer class="site-footer"><a class="brand" href="#"><span class="brand-mark"><i></i><i></i><i></i><i></i></span><span>bytequest<span class="brand-period">.</span></span></a><p>Made for curious minds, one tiny quest at a time.</p><span>© 2026 ByteQuest · Learning is an adventure.</span></footer>
 
+
+  <div class="python-entry" id="pythonEntry" hidden aria-hidden="true">
+    <div class="entry-backdrop"></div>
+    <div class="entry-portal" aria-hidden="true"><span></span><span></span><span></span><b>🐸</b></div>
+    <p class="entry-kicker">BYTEQUEST WORLD PORTAL</p>
+    <h2>Entering <span>Python Peaks</span></h2>
+    <p class="entry-subtitle">The mountain trail is waiting, adventurer.</p>
+    <div class="entry-loading"><i></i></div>
+  </div>
+
+  <dialog class="python-map-dialog" id="pythonMapDialog" aria-labelledby="pythonMapTitle">
+    <div class="python-map-window">
+      <header class="python-map-header">
+        <button class="map-back-button" id="closePythonMap" type="button"><span>←</span> Worlds</button>
+        <div class="python-map-heading">
+          <span class="map-world-kicker">YOUR LEARNING ADVENTURE</span>
+          <h2 id="pythonMapTitle">🐍 Python Peaks</h2>
+          <p>Follow the trail. Master each skill. Reach the Guardian.</p>
+        </div>
+        <div class="map-chapter-progress">
+          <span>CHAPTER 01</span>
+          <strong id="pythonMapProgress">0 / 8 levels</strong>
+          <div class="chapter-progress-track"><i id="pythonChapterProgress"></i></div>
+        </div>
+      </header>
+
+      <div class="python-map-layout">
+        <div class="python-map-viewport" id="pythonMapViewport" aria-label="Python Peaks level map">
+          <div class="python-map-canvas">
+            <div class="map-sun"></div>
+            <div class="map-cloud map-cloud-a"></div><div class="map-cloud map-cloud-b"></div>
+            <div class="map-region-label meadow-label"><span>🌱</span><div><b>THE STARTER MEADOWS</b><small>Every great journey starts small</small></div></div>
+            <div class="map-region-label forest-label"><span>🌲</span><div><b>THE LOGIC FOREST</b><small>Think your way through</small></div></div>
+            <div class="map-region-label river-label"><span>💧</span><div><b>THE LOOPING RIVER</b><small>Find your rhythm</small></div></div>
+            <div class="map-region-label fortress-label"><span>🏰</span><div><b>FUNCTION FORTRESS</b><small>Bring every skill together</small></div></div>
+
+            <svg class="python-map-route" viewBox="0 0 1000 1390" preserveAspectRatio="none" aria-hidden="true">
+              <path class="route-shadow" d="M500 105 C700 155 760 225 700 305 S310 410 310 510 S680 620 700 720 S380 840 350 940 S650 1050 690 1145 S520 1260 500 1320"/>
+              <path class="route-line" d="M500 105 C700 155 760 225 700 305 S310 410 310 510 S680 620 700 720 S380 840 350 940 S650 1050 690 1145 S520 1260 500 1320"/>
+            </svg>
+
+            <div class="map-decoration deco-mountain">⛰️</div>
+            <div class="map-decoration deco-pine">🌲</div>
+            <div class="map-decoration deco-pine-two">🌳</div>
+            <div class="map-decoration deco-river">〰️</div>
+            <div class="map-decoration deco-crystal">💎</div>
+            <div class="map-decoration deco-castle">🏰</div>
+            <div class="map-decoration deco-frog">🐸</div>
+
+            <button class="python-level-node node-one is-current" type="button" data-python-level="1" style="--node-x:50%;--node-y:76px">
+              <span class="level-node-circle"><b>1</b><i>★</i></span><span class="level-node-name">First Steps</span><span class="level-node-status">START HERE</span>
+            </button>
+            <button class="python-level-node node-two is-locked" type="button" data-python-level="2" style="--node-x:70%;--node-y:265px">
+              <span class="level-node-circle"><b>2</b></span><span class="level-node-name">Variable Village</span>
+            </button>
+            <button class="python-level-node node-three is-locked" type="button" data-python-level="3" style="--node-x:31%;--node-y:455px">
+              <span class="level-node-circle"><b>3</b></span><span class="level-node-name">Data Type Grove</span>
+            </button>
+            <button class="python-level-node node-four is-locked" type="button" data-python-level="4" style="--node-x:70%;--node-y:645px">
+              <span class="level-node-circle"><b>4</b></span><span class="level-node-name">Operator Outpost</span>
+            </button>
+            <button class="python-level-node node-five is-locked" type="button" data-python-level="5" style="--node-x:69%;--node-y:830px">
+              <span class="level-node-circle"><b>5</b></span><span class="level-node-name">Condition Caverns</span>
+            </button>
+            <button class="python-level-node node-six is-locked" type="button" data-python-level="6" style="--node-x:34%;--node-y:1015px">
+              <span class="level-node-circle"><b>6</b></span><span class="level-node-name">Looping River</span>
+            </button>
+            <button class="python-level-node node-seven is-locked" type="button" data-python-level="7" style="--node-x:68%;--node-y:1185px">
+              <span class="level-node-circle"><b>7</b></span><span class="level-node-name">Function Fortress</span>
+            </button>
+            <button class="python-level-node node-boss is-locked" type="button" data-python-level="8" style="--node-x:50%;--node-y:1320px">
+              <span class="level-node-circle"><b>⚔</b></span><span class="level-node-name">Guardian's Gate</span><span class="level-node-status">CHAPTER BOSS</span>
+            </button>
+          </div>
+        </div>
+
+        <aside class="python-level-panel" id="pythonLevelPanel" aria-live="polite">
+          <div class="level-panel-top"><span class="panel-eyebrow">YOUR NEXT DESTINATION</span><span class="panel-frog">🐸</span></div>
+          <span class="selected-level-number" id="selectedLevelNumber">LEVEL 01</span>
+          <h3 id="selectedLevelTitle">First Steps</h3>
+          <p id="selectedLevelDescription">Meet Python and write your very first line of code.</p>
+          <div class="panel-divider"></div>
+          <span class="panel-section-label">YOU'LL EXPLORE</span>
+          <ul class="level-topic-list" id="selectedLevelTopics">
+            <li>What is Python?</li><li>Using print()</li><li>Your first program</li>
+          </ul>
+          <div class="level-panel-footer">
+            <span class="panel-xp" id="selectedLevelXP">✨ +40 XP</span>
+            <button class="level-start-button" id="startPythonLevel" type="button">View level <span>→</span></button>
+          </div>
+          <p class="level-panel-note" id="levelPanelNote">Your adventure begins here. Complete this level to unlock the next stop.</p>
+        </aside>
+      </div>
+      <footer class="python-map-footer">
+        <div class="map-legend"><span><i class="legend-current"></i> Current</span><span><i class="legend-locked"></i> Locked</span><span><i class="legend-boss">⚔</i> Boss</span></div>
+        <span class="map-footer-brand">BYTEQUEST <b>×</b> PYTHON PEAKS</span>
+      </footer>
+    </div>
+  </dialog>
+
   <dialog class="path-dialog" id="pathDialog">
     <button class="dialog-close" id="closePathDialog" aria-label="Close">×</button>
     <div class="dialog-emoji" id="pathDialogEmoji">🌿</div><span class="section-kicker">WORLD PREVIEW</span><h2 id="pathDialogTitle">HTML Hills</h2><p id="pathDialogDescription"></p><div class="dialog-topics" id="pathDialogTopics"></div><div class="dialog-note">This world is being built. Its lessons and full quest map are coming next!</div><button class="button button-primary" id="pathDialogAction">Back to exploring</button>
