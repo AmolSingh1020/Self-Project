@@ -16,6 +16,7 @@
   <section class="intro-screen" id="introScreen" aria-label="ByteQuest opening scene" hidden>
     <div class="intro-stage">
       <img class="intro-artwork" id="introArtwork" src="assets/Frog Knight Enters the Code Realm.png" alt="The Frog Knight faces the Monster of Code in a fantasy realm">
+      <div class="intro-effects" aria-hidden="true"><span class="sword-shine"></span><span class="sword-glow"></span><span class="monster-aura"></span><span class="magic-specks"></span></div>
       <div class="intro-artwork-fallback" id="introArtworkFallback" hidden>
         <span>🐸 ⚔️ 👾</span>
         <strong>THE CODE REALM IS CALLING</strong>
@@ -25,41 +26,48 @@
       <button class="intro-hitbox intro-enter-hitbox" id="enterRealmButton" type="button" aria-label="Enter the Realm"></button>
       <button class="intro-hitbox intro-skip-hitbox" id="skipIntroButton" type="button" aria-label="Skip introduction"></button>
     </div>
-    <audio id="introMusic" preload="none" loop src="assets/bytequest-theme.mp3"></audio>
+    
   </section>
 
   <section class="adventure-picker" id="adventurePicker" hidden aria-label="Choose your adventure">
     <div class="picker-backdrop" id="pickerBackdrop"></div>
     <div class="picker-shade"></div>
-    <div class="picker-panel" role="dialog" aria-modal="true" aria-labelledby="pickerTitle">
-      <button class="picker-close" id="closePickerButton" type="button" aria-label="Close selection">×</button>
-      <div class="picker-mascot" aria-hidden="true">🐸</div>
-      <span class="picker-eyebrow">YOUR ADVENTURE STARTS HERE</span>
-      <h2 id="pickerTitle">What brings you to ByteQuest?</h2>
-      <p class="picker-subtitle">Choose your goal, then pick a language.</p>
-
-      <div class="mode-options" role="group" aria-label="Choose your goal">
-        <button class="mode-option" type="button" data-mode="learn" aria-pressed="false">
-          <span class="mode-icon">📖</span>
-          <span><strong>LEARN</strong><small>Start a new language from the basics.</small></span>
-        </button>
-        <button class="mode-option" type="button" data-mode="practice" aria-pressed="false">
-          <span class="mode-icon">⚡</span>
-          <span><strong>PRACTISE</strong><small>Sharpen skills you already know.</small></span>
-        </button>
+    <div class="picker-panel picker-panel-v2" role="dialog" aria-modal="true" aria-labelledby="pickerTitle">
+      <div class="picker-topline">
+        <div class="picker-worldmark"><span>✦</span> BYTEQUEST PORTAL <small>CHOOSE YOUR NEXT ADVENTURE</small></div>
+        <button class="picker-close" id="closePickerButton" type="button" aria-label="Close selection">×</button>
       </div>
-
-      <div class="picker-language-heading"><strong>Choose your language</strong><small id="languagePrompt">Pick one to continue.</small></div>
-      <div class="language-options" role="group" aria-label="Choose a programming language">
-        <button class="language-option" type="button" data-language="python" aria-pressed="false"><span>🐍</span> Python</button>
-        <button class="language-option" type="button" data-language="javascript" aria-pressed="false"><span>⚡</span> JavaScript</button>
-        <button class="language-option" type="button" data-language="html-css" aria-pressed="false"><span>🌐</span> HTML &amp; CSS</button>
-        <button class="language-option" type="button" data-language="java" aria-pressed="false"><span>☕</span> Java</button>
+      <div class="picker-layout">
+        <section class="picker-left">
+          <span class="picker-eyebrow">YOUR ADVENTURE STARTS HERE</span>
+          <h2 id="pickerTitle">Choose your path,<br><em>adventurer.</em></h2>
+          <p class="picker-subtitle">Every realm has something new to teach. How would you like to explore?</p>
+          <div class="mode-options picker-modes" role="group" aria-label="Choose your goal">
+            <button class="mode-option mode-learn" type="button" data-mode="learn" aria-pressed="false">
+              <span class="mode-art" aria-hidden="true"><span>📖</span><i>✦</i></span>
+              <span class="mode-copy"><strong>LEARN</strong><small>Follow guided trails, unlock concepts and overcome chapter bosses.</small><b>START A NEW QUEST <span>↗</span></b></span>
+            </button>
+            <button class="mode-option mode-practice" type="button" data-mode="practice" aria-pressed="false">
+              <span class="mode-art" aria-hidden="true"><span>⚡</span><i>✧</i></span>
+              <span class="mode-copy"><strong>PRACTISE</strong><small>Choose your own challenge, revisit topics and sharpen your skills.</small><b>ENTER THE TRAINING GROUNDS <span>↗</span></b></span>
+            </button>
+          </div>
+        </section>
+        <section class="picker-right">
+          <div class="realm-heading"><span>STEP 02 · SELECT A WORLD</span><h3>Which realm calls you?</h3><p>Choose the language you want to explore.</p></div>
+          <div class="language-options picker-realms" role="group" aria-label="Choose a programming language">
+            <button class="language-option realm-python" type="button" data-language="python" aria-pressed="false"><span class="realm-icon">🐍</span><b>Python Peaks</b><small>Problem-solving trails</small><i>↗</i></button>
+            <button class="language-option realm-javascript" type="button" data-language="javascript" aria-pressed="false"><span class="realm-icon">⚡</span><b>JavaScript Jungle</b><small>Logic &amp; interaction</small><i>↗</i></button>
+            <button class="language-option realm-html" type="button" data-language="html-css" aria-pressed="false"><span class="realm-icon">🌐</span><b>HTML Kingdom</b><small>Build the web</small><i>↗</i></button>
+            <button class="language-option realm-java" type="button" data-language="java" aria-pressed="false"><span class="realm-icon">☕</span><b>Java Empire</b><small>Object-oriented quests</small><i>↗</i></button>
+          </div>
+          <div class="realm-footnote"><span>✧</span> Your progress is saved as you explore each world.</div>
+        </section>
       </div>
-
-      <p class="picker-feedback" id="pickerFeedback" role="status" aria-live="polite">Choose a goal and language to continue.</p>
-      <button class="picker-continue" id="continueAdventureButton" type="button" disabled>LET'S GO <span>→</span></button>
-      <button class="picker-later" id="maybeLaterButton" type="button">Maybe later</button>
+      <div class="picker-bottom">
+        <p class="picker-feedback" id="pickerFeedback" role="status" aria-live="polite">Choose a path and a world to continue.</p>
+        <div class="picker-actions"><button class="picker-later" id="maybeLaterButton" type="button">Return to the opening</button><button class="picker-continue" id="continueAdventureButton" type="button" disabled>ENTER THIS WORLD <span>→</span></button></div>
+      </div>
     </div>
   </section>
 
@@ -225,6 +233,87 @@
       <div class="python-map-layout">
         <div class="python-map-viewport" id="pythonMapViewport" aria-label="Python Peaks level map">
           <div class="python-map-canvas">
+            <svg class="python-map-art" viewBox="0 0 1400 2300" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+              <defs>
+                <linearGradient id="landBase" x2="0" y2="1"><stop stop-color="#d7efb9"/><stop offset=".42" stop-color="#abd8a9"/><stop offset="1" stop-color="#82c3ae"/></linearGradient>
+                <linearGradient id="hillTop" x2=".8" y2="1"><stop stop-color="#c9e99a"/><stop offset=".55" stop-color="#89c978"/><stop offset="1" stop-color="#5fae76"/></linearGradient>
+                <linearGradient id="hillSide" x2="0" y2="1"><stop stop-color="#57966d"/><stop offset="1" stop-color="#315f62"/></linearGradient>
+                <linearGradient id="rockTop" x2=".8" y2="1"><stop stop-color="#8dabb0"/><stop offset=".55" stop-color="#5d8790"/><stop offset="1" stop-color="#466c79"/></linearGradient>
+                <linearGradient id="rockSide" x2="0" y2="1"><stop stop-color="#426978"/><stop offset="1" stop-color="#263f55"/></linearGradient>
+                <linearGradient id="water" x2="0" y2="1"><stop stop-color="#83d9e0"/><stop offset=".5" stop-color="#40aebf"/><stop offset="1" stop-color="#267d9b"/></linearGradient>
+                <linearGradient id="snow" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#b8d7e3"/></linearGradient>
+                <filter id="terrainShadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="17"/><feOffset dy="22"/><feComponentTransfer><feFuncA type="linear" slope=".32"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+                <filter id="softShadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="7"/></filter>
+                <pattern id="grassDots" width="48" height="48" patternUnits="userSpaceOnUse"><circle cx="8" cy="12" r="1.5" fill="#fff" opacity=".38"/><circle cx="31" cy="33" r="1.2" fill="#376e59" opacity=".22"/></pattern>
+                <g id="pine"><path d="M0 0 L-26 43 L-13 42 L-35 73 L-17 70 L-45 105 L45 105 L17 70 L35 73 L13 42 L26 43Z" fill="#28644e" stroke="#174938" stroke-width="4"/><path d="M0 6 L-19 42 L-9 40 L-25 68 L-11 66 L-31 96 L0 88 L31 96 L11 66 L25 68 L9 40 L19 42Z" fill="#55a86b"/><path d="M-6 101 H6 V126 H-6Z" fill="#77533b"/></g>
+                <g id="crystal"><path d="M0 -52 L27 -12 L17 42 L0 55 L-18 35 L-25 -12Z" fill="#93e3eb" stroke="#d9fbf2" stroke-width="5"/><path d="M0 -52 L2 25 L-18 35 L-25 -12Z" fill="#d6fbef"/><path d="M0 -52 L27 -12 L17 42 L2 25Z" fill="#54b9d0"/></g>
+              </defs>
+              <rect width="1400" height="2300" fill="url(#landBase)"/>
+              <path d="M0 0 H1400 V2300 H0Z" fill="url(#grassDots)" opacity=".75"/>
+              <!-- layered distant mountain wall -->
+              <g filter="url(#terrainShadow)">
+                <path d="M0 0 L160 80 260 20 395 145 510 22 650 175 770 24 905 155 1055 20 1200 145 1320 12 1400 75 V410 H0Z" fill="url(#rockSide)"/>
+                <path d="M0 0 L160 80 260 20 395 145 510 22 650 175 770 24 905 155 1055 20 1200 145 1320 12 1400 75 V330 L1320 238 1200 292 1055 198 905 288 770 188 650 302 510 182 395 270 260 166 160 236 0 158Z" fill="url(#rockTop)"/>
+                <path d="M110 0 L160 80 205 23 222 106 260 20 295 92 260 166 160 236 82 167Z" fill="url(#snow)"/>
+                <path d="M450 0 L510 22 560 0 589 113 650 175 601 211 510 182 430 116Z" fill="url(#snow)"/>
+                <path d="M715 0 L770 24 820 0 846 92 905 155 855 198 770 188 700 111Z" fill="url(#snow)"/>
+                <path d="M1000 0 L1055 20 1110 0 1138 88 1200 145 1157 190 1055 198 984 120Z" fill="url(#snow)"/>
+                <path d="M1270 0 L1320 12 1360 0 1380 67 1400 75 1400 158 1320 238 1240 164Z" fill="url(#snow)"/>
+              </g>
+              <!-- mountain meadow terrace -->
+              <g filter="url(#terrainShadow)">
+                <path d="M-100 510 Q130 390 300 490 T650 480 T1000 460 T1500 530 V850 Q1160 930 900 850 T350 890 T-100 820Z" fill="url(#hillSide)"/>
+                <path d="M-100 470 Q120 350 300 430 T650 418 T1000 400 T1500 470 L1500 660 Q1180 735 920 655 T360 700 T-100 640Z" fill="url(#hillTop)" stroke="#c8f0a5" stroke-width="13"/>
+                <path d="M-50 560 Q220 410 460 550 T900 510 T1450 570" fill="none" stroke="#e8f6b8" stroke-width="22" opacity=".24"/>
+              </g>
+              <!-- high rocky plateau and crystal peaks -->
+              <g filter="url(#terrainShadow)">
+                <path d="M750 730 L1100 630 1450 760 1450 1030 1110 1140 760 1010Z" fill="url(#rockSide)"/>
+                <path d="M750 690 L1100 580 1450 710 1450 900 1110 1010 750 880Z" fill="url(#rockTop)" stroke="#d0e6d8" stroke-width="12"/>
+                <path d="M970 700 L1080 485 1167 700 1090 680 1045 785Z" fill="#5d7586"/>
+                <path d="M1080 485 L1123 596 1167 700 1087 682Z" fill="url(#snow)"/>
+                <path d="M1145 720 L1244 540 1345 728 1270 705 1223 800Z" fill="#496b7c"/>
+                <path d="M1244 540 L1288 640 1345 728 1270 705Z" fill="url(#snow)"/>
+              </g>
+              <!-- winding river and waterfalls -->
+              <path d="M-100 1040 C160 930 290 1080 420 1030 S690 900 820 1040 S1040 1250 1180 1150 S1400 1080 1510 1230 L1510 1450 C1340 1300 1220 1390 1090 1440 S820 1250 700 1250 S430 1430 280 1340 S80 1290 -100 1450Z" fill="url(#water)" opacity=".95"/>
+              <path d="M-80 1115 C160 1010 300 1160 420 1110 S680 990 810 1120 S1020 1320 1180 1225 S1400 1150 1500 1290" fill="none" stroke="#d3ffff" stroke-width="18" opacity=".65"/>
+              <path d="M-80 1185 C180 1080 290 1245 425 1190 S690 1080 820 1210 S1020 1390 1180 1300 S1400 1230 1510 1365" fill="none" stroke="#1f7f9f" stroke-width="11" opacity=".42"/>
+              <!-- forested islands / terraces -->
+              <g filter="url(#terrainShadow)">
+                <path d="M-50 1450 Q160 1300 390 1430 L490 1620 Q260 1760 -40 1640Z" fill="url(#hillSide)"/>
+                <path d="M-50 1395 Q160 1240 390 1370 L490 1550 Q260 1690 -40 1570Z" fill="url(#hillTop)" stroke="#d4f0a8" stroke-width="12"/>
+                <path d="M580 1480 L880 1355 1170 1465 1230 1705 910 1820 620 1690Z" fill="url(#hillSide)"/>
+                <path d="M580 1418 L880 1290 1170 1400 1230 1635 910 1750 620 1625Z" fill="url(#hillTop)" stroke="#c7eea0" stroke-width="12"/>
+              </g>
+              <!-- castle keep and bridge -->
+              <g filter="url(#terrainShadow)">
+                <path d="M170 1510 L170 1390 225 1360 280 1390 280 1510Z" fill="#6e8b9a"/>
+                <path d="M155 1390 L225 1348 295 1390 225 1425Z" fill="#a9c1c2"/>
+                <path d="M185 1390 V1325 H225 V1395 M235 1390 V1310 H270 V1395" fill="#506f85"/>
+                <path d="M182 1328 L205 1280 228 1328Z M235 1312 L253 1268 273 1312Z" fill="#d7e5dc"/>
+                <path d="M150 1510 H300 L275 1555 H175Z" fill="#3f6867"/>
+              </g>
+              <g stroke="#8a5a3e" stroke-width="23" stroke-linecap="round" fill="none" filter="url(#softShadow)"><path d="M500 1438 Q550 1380 610 1438 M500 1475 Q550 1415 610 1475"/></g>
+              <g stroke="#dca36c" stroke-width="12" stroke-linecap="round" fill="none"><path d="M500 1422 Q550 1364 610 1422 M500 1459 Q550 1401 610 1459"/></g>
+              <!-- forest groves -->
+              <g>
+                <use href="#pine" x="120" y="500" transform="translate(120 500) scale(1.25) translate(-120 -500)"/>
+                <use href="#pine" x="220" y="540"/><use href="#pine" x="330" y="500" transform="translate(330 500) scale(.8) translate(-330 -500)"/>
+                <use href="#pine" x="1190" y="940" transform="translate(1190 940) scale(1.3) translate(-1190 -940)"/>
+                <use href="#pine" x="1300" y="1000" transform="translate(1300 1000) scale(.9) translate(-1300 -1000)"/>
+                <use href="#pine" x="300" y="1510"/><use href="#pine" x="390" y="1490" transform="translate(390 1490) scale(.8) translate(-390 -1490)"/>
+                <use href="#pine" x="1030" y="1510"/><use href="#pine" x="1130" y="1530" transform="translate(1130 1530) scale(1.2) translate(-1130 -1530)"/>
+                <use href="#pine" x="120" y="1580" transform="translate(120 1580) scale(.8) translate(-120 -1580)"/>
+              </g>
+              <g>
+                <use href="#crystal" x="840" y="780"/><use href="#crystal" x="900" y="810" transform="translate(900 810) scale(.65) translate(-900 -810)"/>
+                <use href="#crystal" x="1300" y="1720" transform="translate(1300 1720) scale(1.1) translate(-1300 -1720)"/>
+              </g>
+              <!-- small paths and stepping stones -->
+              <path d="M430 365 Q600 300 770 390 T1050 420" stroke="#f7e7b0" stroke-width="28" fill="none" stroke-linecap="round" opacity=".5"/>
+              <path d="M120 1710 Q350 1815 520 1700 T900 1810" stroke="#fff1c3" stroke-width="18" fill="none" stroke-linecap="round" stroke-dasharray="3 30" opacity=".75"/>
+            </svg>
             <div class="map-sun"></div>
             <div class="map-cloud map-cloud-a"></div><div class="map-cloud map-cloud-b"></div>
             <div class="map-region-label meadow-label"><span>🌱</span><div><b>THE STARTER MEADOWS</b><small>Every great journey starts small</small></div></div>
@@ -232,8 +321,8 @@
             <div class="map-region-label river-label"><span>💧</span><div><b>THE LOOPING RIVER</b><small>Find your rhythm</small></div></div>
             <div class="map-region-label fortress-label"><span>🏰</span><div><b>FUNCTION FORTRESS</b><small>Bring every skill together</small></div></div>
 
-            <svg class="python-map-route" viewBox="0 0 1000 1390" preserveAspectRatio="none" aria-hidden="true">
-              <path class="route-shadow" d="M500 105 C700 155 760 225 700 305 S310 410 310 510 S680 620 700 720 S380 840 350 940 S650 1050 690 1145 S520 1260 500 1320"/>
+            <svg class="python-map-route" viewBox="0 0 1000 2250" preserveAspectRatio="none" aria-hidden="true">
+              <path class="route-shadow" d="M500 360 C690 420 760 520 700 620 S320 780 320 900 S680 1040 700 1180 S380 1350 350 1480 S650 1620 690 1760 S520 1940 500 2100"/>
               <path class="route-line" d="M500 105 C700 155 760 225 700 305 S310 410 310 510 S680 620 700 720 S380 840 350 940 S650 1050 690 1145 S520 1260 500 1320"/>
             </svg>
 
@@ -245,28 +334,28 @@
             <div class="map-decoration deco-castle">🏰</div>
             <div class="map-decoration deco-frog">🐸</div>
 
-            <button class="python-level-node node-one is-current" type="button" data-python-level="1" style="--node-x:50%;--node-y:76px">
+            <button class="python-level-node node-one is-current" type="button" data-python-level="1" style="--node-x:50%;--node-y:360px">
               <span class="level-node-circle"><b>1</b><i>★</i></span><span class="level-node-name">First Steps</span><span class="level-node-status">START HERE</span>
             </button>
-            <button class="python-level-node node-two is-locked" type="button" data-python-level="2" style="--node-x:70%;--node-y:265px">
+            <button class="python-level-node node-two is-locked" type="button" data-python-level="2" style="--node-x:70%;--node-y:620px">
               <span class="level-node-circle"><b>2</b></span><span class="level-node-name">Variable Village</span>
             </button>
-            <button class="python-level-node node-three is-locked" type="button" data-python-level="3" style="--node-x:31%;--node-y:455px">
+            <button class="python-level-node node-three is-locked" type="button" data-python-level="3" style="--node-x:31%;--node-y:900px">
               <span class="level-node-circle"><b>3</b></span><span class="level-node-name">Data Type Grove</span>
             </button>
-            <button class="python-level-node node-four is-locked" type="button" data-python-level="4" style="--node-x:70%;--node-y:645px">
+            <button class="python-level-node node-four is-locked" type="button" data-python-level="4" style="--node-x:70%;--node-y:1180px">
               <span class="level-node-circle"><b>4</b></span><span class="level-node-name">Operator Outpost</span>
             </button>
-            <button class="python-level-node node-five is-locked" type="button" data-python-level="5" style="--node-x:69%;--node-y:830px">
+            <button class="python-level-node node-five is-locked" type="button" data-python-level="5" style="--node-x:69%;--node-y:1370px">
               <span class="level-node-circle"><b>5</b></span><span class="level-node-name">Condition Caverns</span>
             </button>
-            <button class="python-level-node node-six is-locked" type="button" data-python-level="6" style="--node-x:34%;--node-y:1015px">
+            <button class="python-level-node node-six is-locked" type="button" data-python-level="6" style="--node-x:34%;--node-y:1480px">
               <span class="level-node-circle"><b>6</b></span><span class="level-node-name">Looping River</span>
             </button>
-            <button class="python-level-node node-seven is-locked" type="button" data-python-level="7" style="--node-x:68%;--node-y:1185px">
+            <button class="python-level-node node-seven is-locked" type="button" data-python-level="7" style="--node-x:68%;--node-y:1760px">
               <span class="level-node-circle"><b>7</b></span><span class="level-node-name">Function Fortress</span>
             </button>
-            <button class="python-level-node node-boss is-locked" type="button" data-python-level="8" style="--node-x:50%;--node-y:1320px">
+            <button class="python-level-node node-boss is-locked" type="button" data-python-level="8" style="--node-x:50%;--node-y:2100px">
               <span class="level-node-circle"><b>⚔</b></span><span class="level-node-name">Guardian's Gate</span><span class="level-node-status">CHAPTER BOSS</span>
             </button>
           </div>
