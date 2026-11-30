@@ -236,7 +236,7 @@
       <div class="python-map-layout">
         <div class="python-map-viewport" id="pythonMapViewport" aria-label="Python Peaks level map">
           <div class="python-map-canvas">
-            <svg class="python-map-art" viewBox="0 0 1400 2300" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+            <svg class="python-map-art" viewBox="0 0 1400 2300" preserveAspectRatio="none" aria-hidden="true">
               <defs>
                 <linearGradient id="landBase" x2="0" y2="1"><stop stop-color="#d7efb9"/><stop offset=".42" stop-color="#abd8a9"/><stop offset="1" stop-color="#82c3ae"/></linearGradient>
                 <linearGradient id="hillTop" x2=".8" y2="1"><stop stop-color="#c9e99a"/><stop offset=".55" stop-color="#89c978"/><stop offset="1" stop-color="#5fae76"/></linearGradient>
@@ -324,10 +324,11 @@
             <div class="map-region-label river-label"><span>💧</span><div><b>THE LOOPING RIVER</b><small>Find your rhythm</small></div></div>
             <div class="map-region-label fortress-label"><span>🏰</span><div><b>FUNCTION FORTRESS</b><small>Bring every skill together</small></div></div>
 
-            <svg class="python-map-route" viewBox="0 0 1000 2250" preserveAspectRatio="none" aria-hidden="true">
-              <path class="route-shadow" d="M500 360 C690 420 760 520 700 620 S320 780 320 900 S680 1040 700 1180 S380 1350 350 1480 S650 1620 690 1760 S520 1940 500 2100"/>
-              <path class="route-line" d="M500 105 C700 155 760 225 700 305 S310 410 310 510 S680 620 700 720 S380 840 350 940 S650 1050 690 1145 S520 1260 500 1320"/>
-            </svg>
+            <svg class="python-map-route" viewBox="0 0 1000 4100" preserveAspectRatio="none" aria-hidden="true">
+  <path class="route-shadow" d="M500 350 C700 430 760 650 700 850 S310 1120 310 1350 S700 1600 700 1850 S690 2100 690 2350 S340 2600 340 2850 S680 3100 680 3350 S500 3600 500 3850"/>
+  <path class="route-line" d="M500 350 C700 430 760 650 700 850 S310 1120 310 1350 S700 1600 700 1850 S690 2100 690 2350 S340 2600 340 2850 S680 3100 680 3350 S500 3600 500 3850"/>
+</svg>
+<div id="pythonPracticeTrail" class="python-practice-trail" aria-label="Practice checkpoints between levels"></div>
 
             
             
@@ -337,59 +338,41 @@
             
             
 
-            <button class="python-level-node node-one is-current" type="button" data-python-level="1" style="--node-x:50%;--node-y:360px">
-              <span class="level-node-circle"><b>1</b><i>★</i></span><span class="level-node-name">First Steps</span><span class="level-node-status">START HERE</span>
+            <button class="python-level-node node-one is-current" type="button" data-python-level="1" style="--node-x:50%;--node-y:350px">
+              <span class="level-node-monster" aria-hidden="true">👾</span><span class="level-node-circle"><b>1</b><i>★</i></span><span class="level-node-name">First Steps</span><span class="level-node-status">START HERE</span>
             </button>
-            <button class="python-level-node node-two is-locked" type="button" data-python-level="2" style="--node-x:70%;--node-y:620px">
-              <span class="level-node-circle"><b>2</b></span><span class="level-node-name">Variable Village</span>
+            <button class="python-level-node node-two is-locked" type="button" data-python-level="2" style="--node-x:70%;--node-y:850px">
+              <span class="level-node-monster" aria-hidden="true">👾</span><span class="level-node-circle"><b>2</b></span><span class="level-node-name">Variable Village</span>
             </button>
-            <button class="python-level-node node-three is-locked" type="button" data-python-level="3" style="--node-x:31%;--node-y:900px">
-              <span class="level-node-circle"><b>3</b></span><span class="level-node-name">Data Type Grove</span>
+            <button class="python-level-node node-three is-locked" type="button" data-python-level="3" style="--node-x:31%;--node-y:1350px">
+              <span class="level-node-monster" aria-hidden="true">👾</span><span class="level-node-circle"><b>3</b></span><span class="level-node-name">Data Type Grove</span>
             </button>
-            <button class="python-level-node node-four is-locked" type="button" data-python-level="4" style="--node-x:70%;--node-y:1180px">
-              <span class="level-node-circle"><b>4</b></span><span class="level-node-name">Operator Outpost</span>
+            <button class="python-level-node node-four is-locked" type="button" data-python-level="4" style="--node-x:70%;--node-y:1850px">
+              <span class="level-node-monster" aria-hidden="true">👾</span><span class="level-node-circle"><b>4</b></span><span class="level-node-name">Operator Outpost</span>
             </button>
-            <button class="python-level-node node-five is-locked" type="button" data-python-level="5" style="--node-x:69%;--node-y:1370px">
-              <span class="level-node-circle"><b>5</b></span><span class="level-node-name">Condition Caverns</span>
+            <button class="python-level-node node-five is-locked" type="button" data-python-level="5" style="--node-x:69%;--node-y:2350px">
+              <span class="level-node-monster" aria-hidden="true">👾</span><span class="level-node-circle"><b>5</b></span><span class="level-node-name">Condition Caverns</span>
             </button>
-            <button class="python-level-node node-six is-locked" type="button" data-python-level="6" style="--node-x:34%;--node-y:1480px">
-              <span class="level-node-circle"><b>6</b></span><span class="level-node-name">Looping River</span>
+            <button class="python-level-node node-six is-locked" type="button" data-python-level="6" style="--node-x:34%;--node-y:2850px">
+              <span class="level-node-monster" aria-hidden="true">👾</span><span class="level-node-circle"><b>6</b></span><span class="level-node-name">Looping River</span>
             </button>
-            <button class="python-level-node node-seven is-locked" type="button" data-python-level="7" style="--node-x:68%;--node-y:1760px">
-              <span class="level-node-circle"><b>7</b></span><span class="level-node-name">Function Fortress</span>
+            <button class="python-level-node node-seven is-locked" type="button" data-python-level="7" style="--node-x:68%;--node-y:3350px">
+              <span class="level-node-monster" aria-hidden="true">👾</span><span class="level-node-circle"><b>7</b></span><span class="level-node-name">Function Fortress</span>
             </button>
-            <button class="python-level-node node-boss is-locked" type="button" data-python-level="8" style="--node-x:50%;--node-y:2100px">
-              <span class="level-node-circle"><b>⚔</b></span><span class="level-node-name">Guardian's Gate</span><span class="level-node-status">CHAPTER BOSS</span>
+            <button class="python-level-node node-boss is-locked" type="button" data-python-level="8" style="--node-x:50%;--node-y:3850px">
+              <span class="level-node-monster" aria-hidden="true">👾</span><span class="level-node-circle"><b>⚔</b></span><span class="level-node-name">Guardian's Gate</span><span class="level-node-status">CHAPTER BOSS</span>
             </button>
           </div>
         </div>
 
-        <aside class="python-level-panel" id="pythonLevelPanel" aria-live="polite">
-          <div class="level-panel-top"><span class="panel-eyebrow">YOUR NEXT DESTINATION</span><span class="panel-frog">🐸</span></div>
-          <span class="selected-level-number" id="selectedLevelNumber">LEVEL 01</span>
-          <h3 id="selectedLevelTitle">First Steps</h3>
-          <p id="selectedLevelDescription">Meet Python and write your very first line of code.</p>
-          <div class="panel-divider"></div>
-          <span class="panel-section-label">YOU'LL EXPLORE</span>
-          <ul class="level-topic-list" id="selectedLevelTopics">
-            <li>What is Python?</li><li>Using print()</li><li>Your first program</li>
-          </ul>
-          <section class="level-mission-card" aria-live="polite">
-            <div class="mission-card-kicker">✦ CODING MISSION</div>
-            <h4 id="selectedLevelChallengeTitle">Your first Python task</h4>
-            <p id="selectedLevelChallengePrompt">Write a program that prints a welcome message.</p>
-            <div class="mission-target">
-              <span>OUTPUT TARGET</span>
-              <pre id="selectedLevelExpectedOutput">Hello, ByteQuest!</pre>
-            </div>
-          </section>
-          <div class="level-panel-footer">
-            <span class="panel-xp" id="selectedLevelXP">✨ +40 XP</span>
-            <button class="level-start-button" id="startPythonLevel" type="button">Preview level <span>→</span></button>
-          </div>
-          <button class="open-python-compiler" id="openPythonCompiler" type="button"><span>⌨</span> Solve this in Python Code Lab <b>↗</b></button>
-          <div class="level-preview-content" id="levelPreviewContent" hidden><strong>Mission briefing</strong><p id="levelPreviewText">Get comfortable with Python print() and run your first tiny program.</p></div><p class="level-panel-note" id="levelPanelNote">Your adventure begins here. Complete this level to unlock the next stop.</p>
-        </aside>
+        <aside class="python-level-panel journey-tracker-panel" id="pythonLevelPanel" aria-live="polite">
+  <div class="tracker-heading"><div><span class="panel-eyebrow">BYTEQUEST · PYTHON PEAKS</span><h3>Journey tracker</h3></div><span class="tracker-mascot" aria-hidden="true">🐸</span></div>
+  <div class="tracker-overall"><div class="tracker-overall-label"><span>YOUR TOTAL PROGRESS</span><strong id="trackerOverallCount">0 / 64 checkpoints</strong></div><div class="tracker-progress-track"><i id="trackerProgressFill"></i></div></div>
+  <div class="tracker-stat-grid"><div><strong id="trackerLevelCount">0 / 8</strong><span>LEVELS CLEARED</span></div><div><strong id="trackerPracticeCount">0 / 56</strong><span>PRACTICE STEPS</span></div></div>
+  <section class="tracker-current-card"><span class="tracker-card-kicker">CURRENT DESTINATION</span><strong id="trackerCurrentTitle">Level 1 · First Steps</strong><p id="trackerCurrentDescription">Choose the first level to begin.</p><div class="tracker-current-meta" id="trackerCurrentMeta">Main concept mission</div></section>
+  <section class="tracker-performance-card"><span class="tracker-card-kicker">LAST PERFORMANCE</span><strong id="trackerLastResult">No attempts yet</strong><p id="trackerLastDetails">Your latest test score and feedback will appear here.</p></section>
+  <p class="level-panel-note" id="levelPanelNote">Complete a level, then clear its eight practice checkpoints to reach the next level.</p>
+</aside>
       </div>
       <footer class="python-map-footer">
         <div class="map-legend"><span><i class="legend-current"></i> Current</span><span><i class="legend-locked"></i> Locked</span><span><i class="legend-boss">⚔</i> Boss</span></div>
@@ -423,11 +406,13 @@
           </article>
         </section>
         <section class="compiler-editor-pane compiler-editor-pane-v2">
+          <div class="compiler-workflow"><span class="is-active">1 · WRITE CODE</span><span>2 · RUN TESTS</span><span>3 · REVIEW RESULTS</span></div>
           <div class="compiler-pane-title"><span class="editor-file-dot"></span> main.py <small>PYTHON 3 · BROWSER RUNTIME</small></div>
+          <div class="compiler-editor-guide"><span class="compiler-editor-frog" aria-hidden="true">🐸</span><div><strong>BYTE says: your turn to code!</strong><small>Write your own solution in the editor below. Nothing is pre-filled.</small></div></div>
           <textarea id="pythonCodeEditor" class="python-code-editor" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Python source code" placeholder="Start writing your Python solution here..."></textarea>
           <div class="compiler-editor-footer"><span>Write your own solution. No starter answer is provided.</span><button id="resetPythonCode" class="compiler-reset" type="button">Clear editor</button></div>
           <div class="compiler-input-block"><label for="pythonProgramInput">Custom input <small>Optional · blank runs all mission tests</small></label><textarea id="pythonProgramInput" class="python-program-input" spellcheck="false" placeholder="Enter custom input for a manual run, or leave blank for the test suite"></textarea></div>
-          <div class="compiler-run-row"><button id="runPythonCode" class="compiler-run" type="button" disabled><span>▶</span> Run tests</button><span id="compilerRunHint">Loading Python runtime…</span></div>
+          <div class="compiler-run-row"><div class="compiler-run-guide"><strong>Ready?</strong><small>BYTE checks your code against every mission test.</small></div><button id="runPythonCode" class="compiler-run" type="button" disabled><span class="compiler-run-frog" aria-hidden="true">🐸</span> Run tests</button><span id="compilerRunHint">Loading Python runtime…</span></div>
           <div class="compiler-output-heading"><span>TERMINAL · TEST RESULTS</span><span id="compilerExecutionTime"></span></div>
           <pre class="compiler-output" id="pythonProgramOutput" aria-live="polite">Your program output and test results will appear here.</pre>
           <div class="compiler-judge-feedback" id="compilerJudgeFeedback" role="status" aria-live="polite">Write your solution, then run it against the mission's test cases.</div>

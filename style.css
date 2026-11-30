@@ -707,3 +707,80 @@ button:focus-visible{outline:3px solid #d8f36a;outline-offset:3px}
  .compiler-workspace-v2{grid-template-rows:minmax(310px,.8fr) minmax(500px,1.2fr)}
  .compiler-sample-block{grid-template-columns:1fr 1fr}
 }
+
+/* Expanded Python Peaks route and guided practice checkpoints. */
+.python-map-canvas{height:4100px;min-height:4100px;background:
+  radial-gradient(ellipse at 12% 7%,#f7f3c5 0 4%,transparent 16%),
+  radial-gradient(ellipse at 86% 22%,#9bcf97 0 8%,transparent 20%),
+  radial-gradient(ellipse at 10% 42%,#9ed0bc 0 9%,transparent 20%),
+  radial-gradient(ellipse at 87% 66%,#a1cc8a 0 10%,transparent 21%),
+  radial-gradient(ellipse at 15% 90%,#a6d5bb 0 10%,transparent 22%),
+  linear-gradient(180deg,#d8efca 0%,#e7f1ca 28%,#cbe6bf 52%,#c2e5d6 71%,#d5e5b8 100%)}
+.python-map-art{height:100%;width:100%;opacity:.86}
+.python-map-route{z-index:2}
+.python-map-route .route-shadow{stroke-width:40;opacity:.32}
+.python-map-route .route-line{stroke-width:16;stroke-dasharray:3 22;opacity:.9}
+.meadow-label{top:28px}.forest-label{top:990px}.river-label{top:2020px}.fortress-label{top:3070px}
+.deco-mountain{top:430px}.deco-pine{top:740px}.deco-pine-two{top:1500px}.deco-river{top:2100px}.deco-crystal{top:2650px}.deco-castle{top:3350px}
+.python-level-node{z-index:6;width:150px;min-height:104px;gap:3px}
+.python-level-node .level-node-status{order:-2;font-size:8px;letter-spacing:1px;padding:4px 9px;color:#516b39;background:#faffdf;border-color:#d1e59b}
+.python-level-node .level-node-name{order:-1;font:700 14px 'Fredoka';letter-spacing:.1px;color:#263e32;text-shadow:none;background:#fffdf0ed;border:1px solid #fff;border-radius:20px;padding:6px 12px;box-shadow:0 3px 8px #355b3a24}
+.level-node-monster{position:absolute;z-index:4;right:5px;top:21px;font-size:26px;filter:drop-shadow(0 3px 3px #3b634c55);animation:map-monster-bob 2.6s ease-in-out infinite}
+.python-level-node.is-defeated .level-node-monster{animation:monster-defeated .7s ease forwards;filter:grayscale(1);opacity:.45}
+.python-level-node.is-defeated .level-node-circle{background:linear-gradient(145deg,#d7f4bb,#9ed88e);border-color:#f5ffe9}
+.python-level-node.is-defeated .level-node-circle:after{content:"✓";position:absolute;right:-8px;bottom:-5px;width:25px;height:25px;border-radius:50%;display:grid;place-items:center;background:#fff;border:2px solid #a3d28b;color:#2d7a47;font-size:14px;font-weight:900}
+.python-level-node.is-locked .level-node-name{color:#5b5b63;background:#efeee7eb}
+.python-practice-trail{position:absolute;inset:0;z-index:5;pointer-events:none}
+.practice-step-node{position:absolute;transform:translate(-50%,-50%);width:37px;height:37px;border:0;background:transparent;padding:0;display:grid;place-items:center;pointer-events:auto;cursor:pointer}
+.practice-step-circle{position:relative;width:30px;height:30px;border:3px solid #fff;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#fff1a2,#f4c84e);color:#755218;font:800 12px 'Fredoka';box-shadow:0 4px 0 #bd963c,0 5px 12px #55421a35;transition:transform .16s,filter .16s}
+.practice-step-monster{position:absolute;right:-7px;top:-8px;font-size:16px;line-height:1;filter:drop-shadow(0 2px 2px #4b553b55);transition:transform .35s,opacity .35s}
+.practice-step-node:hover:not(:disabled) .practice-step-circle{transform:scale(1.14);filter:brightness(1.06)}
+.practice-step-node:focus-visible{outline:3px solid #7154bd;outline-offset:4px;border-radius:50%}
+.practice-step-node.is-locked{cursor:not-allowed;opacity:.5}
+.practice-step-node.is-locked .practice-step-circle{background:#dedbcf;color:#837e6f;box-shadow:0 3px 0 #aaa794}
+.practice-step-node.is-current .practice-step-circle{box-shadow:0 4px 0 #bd963c,0 0 0 5px #ffe58b76,0 7px 16px #55421a35;animation:practice-step-pulse 1.9s ease-in-out infinite}
+.practice-step-node.is-mastery .practice-step-circle{background:linear-gradient(145deg,#ffe5a0,#e8a83b);color:#653c12;font-size:15px}
+.practice-step-node.is-complete .practice-step-circle{background:linear-gradient(145deg,#c5efb3,#75c67d);color:#245837;box-shadow:0 4px 0 #4b9b5a}
+.practice-step-node.is-complete .practice-step-monster{opacity:.28;filter:grayscale(1);transform:rotate(25deg) scale(.82)}
+@keyframes map-monster-bob{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-5px) rotate(5deg)}}
+@keyframes monster-defeated{to{transform:translateY(8px) rotate(35deg) scale(.65);opacity:.3}}
+@keyframes practice-step-pulse{0%,100%{box-shadow:0 4px 0 #bd963c,0 0 0 4px #ffe58b66,0 7px 16px #55421a35}50%{box-shadow:0 4px 0 #bd963c,0 0 0 8px #ffe58b26,0 7px 16px #55421a35}}
+.python-level-panel.journey-tracker-panel{position:sticky;top:10px;align-self:start;max-height:calc(100% - 20px);overflow:auto;padding:17px;background:linear-gradient(160deg,#fffef8,#f4f4e6);border-color:#dbe2c6;gap:13px}
+.tracker-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tracker-heading h3{font:600 21px 'Fredoka';color:#34394a;margin:4px 0 0}
+.tracker-mascot{width:48px;height:48px;display:grid;place-items:center;border-radius:16px;background:#dff0c9;font-size:30px;box-shadow:inset 0 -4px 0 #a8c987}
+.tracker-overall{padding:12px;border-radius:12px;background:#f1f4e3;border:1px solid #e0e8cf}
+.tracker-overall-label{display:flex;flex-direction:column;gap:5px}
+.tracker-overall-label span,.tracker-card-kicker{font-size:8px;font-weight:900;letter-spacing:1px;color:#78865e}
+.tracker-overall-label strong{font:600 18px 'Fredoka';color:#3e5438}
+.tracker-progress-track{height:8px;border-radius:20px;background:#dce4d1;margin-top:10px;overflow:hidden}
+.tracker-progress-track i{display:block;height:100%;width:0;border-radius:20px;background:linear-gradient(90deg,#a0ce6c,#69b879);transition:width .3s ease}
+.tracker-stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tracker-stat-grid>div{padding:11px 9px;background:#fff;border:1px solid #e6e8dc;border-radius:11px}
+.tracker-stat-grid strong{display:block;font:600 17px 'Fredoka';color:#3e4a42}
+.tracker-stat-grid span{display:block;margin-top:4px;font-size:7px;font-weight:900;letter-spacing:.6px;color:#8b8b80}
+.tracker-current-card,.tracker-performance-card{padding:12px;border-radius:12px;background:#fff;border:1px solid #e5e8dc}
+.tracker-current-card>strong,.tracker-performance-card>strong{display:block;margin-top:6px;font:600 15px 'Fredoka';color:#353e41;line-height:1.25}
+.tracker-current-card p,.tracker-performance-card p{margin:6px 0 0;color:#68746c;font-size:10px;line-height:1.55}
+.tracker-current-meta{margin-top:8px;color:#798c5a;font-size:8px;font-weight:800}
+.python-level-panel .level-panel-note{margin:0!important;padding:10px 11px;background:#f0f4e7;border-radius:9px;color:#647257!important;font-size:9px!important;line-height:1.55}
+@media(max-width:900px){.python-map-canvas{height:4100px;min-height:4100px}.python-level-panel.journey-tracker-panel{max-height:65vh}}
+@media(max-width:640px){.python-map-canvas{height:4100px;min-height:4100px}.python-level-node .level-node-name{font-size:12px;padding:5px 9px}.practice-step-circle{width:27px;height:27px;font-size:11px}}
+@media(prefers-reduced-motion:reduce){.level-node-monster,.practice-step-node.is-current .practice-step-circle{animation:none!important}}
+
+.compiler-workflow{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:8px 10px;border:1px solid #343e57;border-radius:9px;background:#0d1525}
+.compiler-workflow span{font-size:8px;font-weight:900;letter-spacing:.5px;color:#8992aa;padding:5px 7px;border-radius:6px}
+.compiler-workflow span.is-active{background:#d7ef79;color:#26371d}
+.compiler-editor-guide{display:flex;align-items:center;gap:10px;padding:9px 11px;border:1px solid #40513d;border-radius:11px;background:linear-gradient(110deg,#243b35,#1b2935)}
+.compiler-editor-frog{width:40px;height:40px;flex:0 0 40px;display:grid;place-items:center;border-radius:13px;background:#d6ec9d;font-size:27px;box-shadow:inset 0 -3px 0 #8db85d}
+.compiler-editor-guide strong,.compiler-editor-guide small{display:block}
+.compiler-editor-guide strong{font:600 13px 'Fredoka';color:#f4f8e9}
+.compiler-editor-guide small{margin-top:3px;color:#c5d4c3;font-size:9px;line-height:1.45}
+.compiler-run-row{align-items:center;gap:10px;flex-wrap:wrap}
+.compiler-run-guide{display:flex;flex-direction:column;gap:3px;flex:1;min-width:130px}
+.compiler-run-guide strong{font:600 12px 'Fredoka';color:#d9ecad}
+.compiler-run-guide small{font-size:8px;line-height:1.4;color:#9ba6bc}
+.compiler-run{display:flex;align-items:center;gap:7px}
+.compiler-run-frog{font-size:17px;line-height:1}
+.compiler-output{font-size:10px;line-height:1.7}
+.compiler-judge-feedback{font-size:11px;line-height:1.6}
