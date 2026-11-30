@@ -450,3 +450,5 @@ body > main,body > footer.site-footer{display:none!important}
 .python-level-panel{width:min(290px,calc(100vw - 24px));right:12px;bottom:56px;max-height:34vh;padding:14px 15px;z-index:8;box-shadow:0 12px 32px #31513b35;border:1px solid #fff9;background:#fffdf3ed;backdrop-filter:blur(14px)}.python-level-panel h3{font-size:20px}.panel-divider{margin:11px 0 8px}.level-topic-list{margin:6px 0 8px;line-height:1.8}.level-panel-note{display:none!important}.python-map-footer{z-index:4;height:34px;left:10px;right:10px;bottom:8px}
 @media(max-width:700px){.python-map-canvas{width:900px}.python-map-header{grid-template-columns:auto 1fr auto}.python-map-heading h2{font-size:17px}.python-level-panel{bottom:48px;max-height:35vh}.intro-sound-button{font-size:8px}}
 @media(prefers-reduced-motion:reduce){.intro-artwork,.intro-stage:before,.intro-stage:after,.map-decoration,.adventure-picker{animation:none!important}}
+
+.node-one{top:215px!important}
