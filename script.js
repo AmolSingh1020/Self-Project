@@ -625,6 +625,33 @@
   });
 
 
+    const pythonConceptExplanations = {
+    1: ["print()", "print() displays information on the screen. Text inside quotes is treated as text, and each print() call normally starts a new line."],
+    2: ["Variables", "A variable is a named place to store a value. Assign with =, then use the variable name later. Strings are text surrounded by quotes."],
+    3: ["Types and int()", "Values have types. int() converts suitable text or numbers into a whole number, allowing arithmetic instead of text handling."],
+    4: ["Arithmetic operators", "Arithmetic operators calculate values. * multiplies; + adds; / divides; // gives whole-number division; % gives a remainder."],
+    5: ["if / else", "if checks a condition. If it is true, the indented block runs; otherwise, the else block runs. == compares values."],
+    6: ["for and range()", "A for loop repeats its indented block for each item. range(start, stop) includes start but stops before stop, so range(1, 6) produces 1 through 5."],
+    7: ["def and return", "def creates a function. Parameters receive values when it is called; return sends a result back to the caller."],
+    8: ["Combining loops, if and += ", "The loop visits each item, if filters for even values, and += adds each qualifying value to the running total. % checks the remainder."]
+  };
+  function populateCompilerMission(levelNumber) {
+    const level = pythonLevels[levelNumber];
+    const explanation = pythonConceptExplanations[levelNumber] || ["Python concepts", level.briefing];
+    byId("compilerMissionTitle").textContent = level.challengeTitle;
+    byId("compilerMissionPrompt").textContent = level.challengePrompt;
+    byId("compilerExpectedOutput").textContent = level.expectedOutput;
+    byId("compilerConceptTitle").textContent = explanation[0];
+    byId("compilerConceptExplanation").textContent = explanation[1];
+    pythonCodeEditor.value = level.starterCode;
+    pythonProgramInput.value = "";
+    pythonProgramOutput.textContent = "Your program output will appear here.";
+    compilerJudgeFeedback.textContent = "Run your solution to check it against the expected output.";
+    compilerJudgeFeedback.dataset.state = "idle";
+    compilerExecutionTime.textContent = "";
+    compilerRunHint.textContent = pythonWorkerReady ? "Ready to run" : "Loading Python runtime…";
+  }
+
   // Real Python execution in a dedicated Worker via Pyodide.
   const pythonCompilerDialog = byId("pythonCompilerDialog");
   const pythonCodeEditor = byId("pythonCodeEditor");
@@ -690,13 +717,13 @@
             compilerJudgeFeedback.dataset.state = "fail";
           } else {
             const normalizeOutput = value => String(value || "").replace(/\r\n/g, "\n").replace(/\s+$/g, "");
-            const passed = normalizeOutput(message.stdout) === normalizeOutput(exercise.expectedOutput);
+            const passed = Boolean(exercise && normalizeOutput(message.stdout) === normalizeOutput(exercise.expectedOutput));
             compilerRunHint.textContent = passed ? "Mission passed!" : "Execution finished";
             compilerJudgeFeedback.textContent = passed
               ? "✓ Mission complete — your output matches the target for " + exercise.challengeTitle + "."
               : "Not quite yet. Compare your program output with the mission target on the map, then try again.";
             compilerJudgeFeedback.dataset.state = passed ? "pass" : "fail";
-            if (passed && !completedPythonLevels.includes(selectedPythonLevel)) {
+            if (passed && exercise && !completedPythonLevels.includes(selectedPythonLevel)) {
               completedPythonLevels.push(selectedPythonLevel);
               completedPythonLevels.sort((a, b) => a - b);
               try { localStorage.setItem(PYTHON_LEVELS_STORAGE_KEY, JSON.stringify(completedPythonLevels)); }
@@ -726,6 +753,7 @@
   }
 
   byId("openPythonCompiler").addEventListener("click", () => {
+    populateCompilerMission(selectedPythonLevel);
     if (!pythonCompilerDialog.open) pythonCompilerDialog.showModal();
     startPythonEngine();
   });
@@ -734,7 +762,7 @@
     if (event.target === pythonCompilerDialog) pythonCompilerDialog.close();
   });
   byId("resetPythonCode").addEventListener("click", () => {
-    pythonCodeEditor.value = starterPythonCode;
+    pythonCodeEditor.value = pythonLevels[selectedPythonLevel].starterCode;
     pythonProgramInput.value = "";
     pythonProgramOutput.textContent = "Example restored. Press Run code when ready.";
     compilerJudgeFeedback.textContent = "Run your code to check it against this mission's output target.";
