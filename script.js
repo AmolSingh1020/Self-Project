@@ -260,6 +260,9 @@
       node.classList.toggle("is-selected", Number(node.dataset.pythonLevel) === levelNumber);
     });
 
+    let practiceMode = false;
+    try { practiceMode = localStorage.getItem("bytequest-selected-mode-v1") === "practice"; } catch { /* default to Learn */ }
+    const isUnlocked = level.unlocked || practiceMode;
     const isBoss = level.kind === "Chapter Boss";
     byId("selectedLevelNumber").textContent = isBoss ? "CHAPTER BOSS" : `LEVEL ${String(levelNumber).padStart(2, "0")} · ${level.kind.toUpperCase()}`;
     byId("selectedLevelTitle").textContent = level.title;
@@ -279,18 +282,23 @@
     byId("levelPreviewText").textContent = level.briefing;
 
     const action = byId("startPythonLevel");
-    action.disabled = !level.unlocked;
-    action.innerHTML = level.unlocked ? 'View briefing <span>→</span>' : 'Locked <span>🔒</span>';
+    action.disabled = !isUnlocked;
+    action.innerHTML = isUnlocked ? 'View briefing <span>→</span>' : 'Locked <span>🔒</span>';
 
     const note = byId("levelPanelNote");
-    note.textContent = level.unlocked
-      ? "This is your starting level. Preview the mission briefing before the lesson."
+    note.textContent = isUnlocked
+      ? (practiceMode ? "Practice mode: this topic is open to explore. Preview its challenge briefing." : "This is your starting level. Preview the mission briefing before the lesson.")
       : `Locked for now. Complete the earlier levels to reach ${level.title}.`;
   }
 
   function enterPythonPeaks() {
     const entry = byId("pythonEntry");
     const mapDialog = byId("pythonMapDialog");
+    let selectedWorldMode = "learn";
+    try { selectedWorldMode = localStorage.getItem("bytequest-selected-mode-v1") || "learn"; } catch { /* use Learn as default */ }
+    byId("pythonMapTitle").textContent = "🐍 Python Peaks";
+    document.querySelector(".map-world-kicker").textContent = selectedWorldMode === "practice" ? "YOUR PRACTICE ADVENTURE" : "YOUR LEARNING ADVENTURE";
+    document.querySelector(".python-map-heading p").textContent = selectedWorldMode === "practice" ? "Choose a challenge. Sharpen your skills. Reach the Guardian." : "Follow the trail. Master each skill. Reach the Guardian.";
     if (pythonEntryTimer) window.clearTimeout(pythonEntryTimer);
 
     entry.hidden = false;
@@ -417,6 +425,120 @@
       mobileMenu.textContent = "☰";
     });
   });
+
+
+  // First-visit story entry and Learn / Practise gateway.
+  const INTRO_SEEN_KEY = "bytequest-intro-seen-v1";
+  const INTRO_ARTWORK_URL = "assets/bytequest-intro.webp";
+  const introScreen = byId("introScreen");
+  const adventurePicker = byId("adventurePicker");
+  const introArtwork = byId("introArtwork");
+  const pickerBackdrop = byId("pickerBackdrop");
+  let selectedMode = "";
+  let selectedLanguage = "";
+
+  function rememberIntroSeen() {
+    try { localStorage.setItem(INTRO_SEEN_KEY, "1"); } catch { /* storage is optional */ }
+  }
+
+  function prepareIntroArtwork() {
+    // The exact approved first illustration is expected at this repo path.
+    introArtwork.src = INTRO_ARTWORK_URL;
+    pickerBackdrop.style.backgroundImage = `url("${INTRO_ARTWORK_URL}")`;
+  }
+
+  introArtwork.addEventListener("error", () => {
+    byId("introArtworkFallback").hidden = false;
+    introArtwork.hidden = true;
+  });
+
+  function showIntro() {
+    adventurePicker.hidden = true;
+    introScreen.hidden = false;
+    document.body.classList.add("world-transition-active");
+    prepareIntroArtwork();
+  }
+
+  function showAdventurePicker() {
+    rememberIntroSeen();
+    introScreen.hidden = true;
+    adventurePicker.hidden = false;
+    document.body.classList.add("world-transition-active");
+    prepareIntroArtwork();
+  }
+
+  function closeAdventurePicker() {
+    adventurePicker.hidden = true;
+    document.body.classList.remove("world-transition-active");
+    rememberIntroSeen();
+  }
+
+  function updatePickerContinue() {
+    byId("continueAdventureButton").disabled = !(selectedMode && selectedLanguage);
+    byId("pickerFeedback").textContent = selectedMode && selectedLanguage
+      ? `${selectedMode === "learn" ? "Learn" : "Practise"} ${selectedLanguage === "html-css" ? "HTML & CSS" : selectedLanguage} — your adventure is ready.`
+      : "Choose a goal and language to continue.";
+  }
+
+  document.querySelectorAll("[data-mode]").forEach(button => {
+    button.addEventListener("click", () => {
+      selectedMode = button.dataset.mode;
+      document.querySelectorAll("[data-mode]").forEach(option => {
+        const active = option === button;
+        option.setAttribute("aria-pressed", String(active));
+        option.classList.toggle("is-selected", active);
+      });
+      updatePickerContinue();
+    });
+  });
+
+  document.querySelectorAll("[data-language]").forEach(button => {
+    button.addEventListener("click", () => {
+      selectedLanguage = button.dataset.language;
+      document.querySelectorAll("[data-language]").forEach(option => {
+        const active = option === button;
+        option.setAttribute("aria-pressed", String(active));
+        option.classList.toggle("is-selected", active);
+      });
+      updatePickerContinue();
+    });
+  });
+
+  byId("enterRealmButton").addEventListener("click", showAdventurePicker);
+  byId("skipIntroButton").addEventListener("click", showAdventurePicker);
+  byId("closePickerButton").addEventListener("click", closeAdventurePicker);
+  byId("maybeLaterButton").addEventListener("click", closeAdventurePicker);
+
+  byId("continueAdventureButton").addEventListener("click", () => {
+    if (!selectedMode || !selectedLanguage) return;
+
+    try {
+      localStorage.setItem("bytequest-selected-mode-v1", selectedMode);
+      localStorage.setItem("bytequest-selected-language-v1", selectedLanguage);
+    } catch { /* selection still works for this visit */ }
+
+    if (selectedLanguage !== "python") {
+      const names = { javascript: "JavaScript Jungle", "html-css": "HTML & CSS worlds", java: "Java Empire" };
+      byId("pickerFeedback").textContent = `${names[selectedLanguage]} is coming soon. Python Peaks is the first playable world we're building.`;
+      return;
+    }
+
+    adventurePicker.hidden = true;
+    document.body.classList.remove("world-transition-active");
+    enterPythonPeaks();
+  });
+
+  byId("replayIntroButton").addEventListener("click", () => {
+    byId("profileMenu").hidden = true;
+    byId("profileButton").setAttribute("aria-expanded", "false");
+    showIntro();
+  });
+
+  try {
+    if (localStorage.getItem(INTRO_SEEN_KEY) !== "1") showIntro();
+  } catch {
+    showIntro();
+  }
 
   updateProgressUI();
   showChallenge("loop", false);
