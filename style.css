@@ -628,3 +628,25 @@ button:focus-visible{outline:3px solid #d8f36a;outline-offset:3px}
 .picker-panel-v2 .picker-realms .realm-icon{font-size:24px}
 .picker-panel-v2 .picker-realms .language-option>b{font-size:15px}
 .picker-panel-v2 .picker-realms .language-option>small{font-size:9px}
+
+
+/* Python Peaks mission cards and inline judge feedback. */
+.level-mission-card{
+  margin:14px 0 12px;
+  padding:13px;
+  border:1px solid #b9a5ee55;
+  border-radius:14px;
+  background:linear-gradient(145deg,#f2ecff,#e9e2fa);
+  color:#28223d;
+}
+.mission-card-kicker{font-size:9px;font-weight:900;letter-spacing:1.3px;color:#7657b0}
+.level-mission-card h4{margin:7px 0 5px;font:700 17px 'Fredoka';color:#29233f}
+.level-mission-card p{margin:0;font-size:11px;line-height:1.5;color:#544c68}
+.mission-target{margin-top:10px;padding:9px;border-radius:9px;background:#28233e;color:#f4efff}
+.mission-target span{display:block;margin-bottom:5px;font-size:8px;font-weight:900;letter-spacing:1px;color:#d6c4ff}
+.mission-target pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:11px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;color:#fff}
+.compiler-judge-feedback{margin-top:11px;padding:10px 12px;border:1px solid #ffffff20;border-radius:10px;background:#ffffff0b;color:#c9c2dc;font-size:11px;line-height:1.5}
+.compiler-judge-feedback[data-state="pass"]{border-color:#65cb9b66;background:#123e3152;color:#a8f0ca}
+.compiler-judge-feedback[data-state="fail"]{border-color:#e59a8066;background:#4d2a3652;color:#ffd0c2}
+.python-level-node.is-complete .level-node-circle{border-color:#f1d577;background:#f1d577;color:#34284a}
+.python-level-node.is-complete .level-node-status{color:#f1d577}
