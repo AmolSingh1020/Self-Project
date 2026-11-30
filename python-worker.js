@@ -28,12 +28,17 @@ self.onmessage = async event => {
   const started = Date.now();
   try {
     const pyodide = await loadPython();
+    const sourceCode = String(message.code || "");
+    await pyodide.loadPackagesFromImports(sourceCode);
+
     let stdout = "";
     let stderr = "";
     pyodide.setStdout({ batched: text => { stdout += text; } });
     pyodide.setStderr({ batched: text => { stderr += text; } });
 
-    const inputBytes = new TextEncoder().encode(String(message.stdin || "") + "\n");
+    const suppliedInput = String(message.stdin || "");
+    const normalizedInput = suppliedInput && !suppliedInput.endsWith("\n") ? suppliedInput + "\n" : suppliedInput;
+    const inputBytes = new TextEncoder().encode(normalizedInput);
     let inputPosition = 0;
     pyodide.setStdin({
       stdin: () => inputPosition < inputBytes.length ? inputBytes[inputPosition++] : null
