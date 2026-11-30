@@ -296,7 +296,7 @@
   // Shared soundtrack with synchronized controls and a clear missing-track state.
   const backgroundMusic = byId("backgroundMusic");
   const musicToggleButtons = [...document.querySelectorAll("[data-music-toggle]")];
-  let musicEnabled = false;
+  let musicEnabled = true;
   let musicFailed = false;
 
   function refreshMusicButtons() {
@@ -1099,15 +1099,11 @@
   }
 
   function prepareIntroArtwork() {
-    // The exact approved first illustration is expected at this repo path.
-    introArtwork.src = INTRO_ARTWORK_URL;
-    pickerBackdrop.style.backgroundImage = `url("${INTRO_ARTWORK_URL}")`;
+    // Starter scene is built from HTML/CSS layers.
+    pickerBackdrop.style.backgroundImage = "radial-gradient(ellipse at 70% 25%, #5a4c86, #17142e)";
   }
 
-  introArtwork.addEventListener("error", () => {
-    byId("introArtworkFallback").hidden = false;
-    introArtwork.hidden = true;
-  });
+
 
   function showIntro() {
     adventurePicker.hidden = true;
@@ -1204,6 +1200,7 @@
   // Always start with the opening scene. The journey selector is opened
   // only by Enter the Realm / Skip Intro / My Journeys, never automatically.
   showIntro();
+  startBackgroundMusic();
 
   updateProgressUI();
   showChallenge("loop", false);
