@@ -544,7 +544,8 @@
   });
 
   try {
-    if (localStorage.getItem(INTRO_SEEN_KEY) !== "1") showIntro();\n    else showAdventurePicker();
+    if (localStorage.getItem(INTRO_SEEN_KEY) !== "1") showIntro();
+    else showAdventurePicker();
   } catch {
     showIntro();
   }
