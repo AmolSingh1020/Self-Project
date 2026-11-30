@@ -323,7 +323,7 @@ button{cursor:pointer}
 .intro-artwork-fallback small{max-width:430px;font-size:11px;line-height:1.6;color:#ddd5f4}
 .intro-hitbox{position:absolute;z-index:2;border:0;background:transparent;border-radius:12px;padding:0}
 .intro-hitbox:focus-visible{outline:3px solid #e7f7a5;outline-offset:2px;background:#ffffff18}
-.intro-enter-hitbox{left:36%;top:79%;width:28%;height:13%}
+.intro-enter-hitbox{left:38.5%;top:85.5%;width:23%;height:8%}
 .intro-skip-hitbox{right:1%;top:1%;width:11%;height:9%}
 .adventure-picker{position:fixed;inset:0;z-index:1001;display:grid;place-items:center;padding:22px;overflow-y:auto;background:#16142e}
 .picker-backdrop{position:absolute;inset:-18px;background-position:center;background-size:cover;background-repeat:no-repeat;filter:blur(15px) saturate(.82);transform:scale(1.06);opacity:.8}
