@@ -466,6 +466,22 @@
     introArtwork.hidden = true;
   });
 
+  const introMusic = byId("introMusic");
+  const soundButton = byId("introSoundButton");
+  let soundEnabled = false;
+  async function toggleIntroSound() {
+    soundEnabled = !soundEnabled;
+    soundButton.textContent = soundEnabled ? "♫ SOUND ON" : "♫ SOUND OFF";
+    soundButton.setAttribute("aria-pressed", String(soundEnabled));
+    if (!introMusic) return;
+    if (soundEnabled) {
+      try { await introMusic.play(); } catch { soundButton.textContent = "♫ AUDIO FILE MISSING"; soundEnabled = false; soundButton.setAttribute("aria-pressed","false"); }
+    } else { introMusic.pause(); }
+  }
+  soundButton.addEventListener("click", toggleIntroSound);
+  byId("enterRealmButton").addEventListener("click", () => { if (soundEnabled && introMusic.paused) introMusic.play().catch(()=>{}); });
+  byId("skipIntroButton").addEventListener("click", () => { if (soundEnabled && introMusic.paused) introMusic.play().catch(()=>{}); });
+
   function showIntro() {
     adventurePicker.hidden = true;
     introScreen.hidden = false;
