@@ -429,7 +429,7 @@
 
   // First-visit story entry and Learn / Practise gateway.
   const INTRO_SEEN_KEY = "bytequest-intro-seen-v1";
-  const INTRO_ARTWORK_URL = "assets/bytequest-intro.svg";
+  const INTRO_ARTWORK_URL = "assets/Frog Knight Enters The Code Realm.png";
   const introScreen = byId("introScreen");
   const adventurePicker = byId("adventurePicker");
   const introArtwork = byId("introArtwork");
