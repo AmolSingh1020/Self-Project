@@ -12,6 +12,55 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
+  <section class="intro-screen" id="introScreen" aria-label="ByteQuest opening scene" hidden>
+    <div class="intro-stage">
+      <img class="intro-artwork" id="introArtwork" src="assets/bytequest-intro.webp" alt="The Frog Knight faces the Monster of Code in a fantasy realm">
+      <div class="intro-artwork-fallback" id="introArtworkFallback" hidden>
+        <span>🐸 ⚔️ 👾</span>
+        <strong>THE CODE REALM IS CALLING</strong>
+        <small>The original opening artwork needs to be added at assets/bytequest-intro.webp.</small>
+      </div>
+      <button class="intro-hitbox intro-enter-hitbox" id="enterRealmButton" type="button" aria-label="Enter the Realm"></button>
+      <button class="intro-hitbox intro-skip-hitbox" id="skipIntroButton" type="button" aria-label="Skip introduction"></button>
+    </div>
+  </section>
+
+  <section class="adventure-picker" id="adventurePicker" hidden aria-label="Choose your adventure">
+    <div class="picker-backdrop" id="pickerBackdrop"></div>
+    <div class="picker-shade"></div>
+    <div class="picker-panel" role="dialog" aria-modal="true" aria-labelledby="pickerTitle">
+      <button class="picker-close" id="closePickerButton" type="button" aria-label="Close selection">×</button>
+      <div class="picker-mascot" aria-hidden="true">🐸</div>
+      <span class="picker-eyebrow">YOUR ADVENTURE STARTS HERE</span>
+      <h2 id="pickerTitle">What brings you to ByteQuest?</h2>
+      <p class="picker-subtitle">Choose your goal, then pick a language.</p>
+
+      <div class="mode-options" role="group" aria-label="Choose your goal">
+        <button class="mode-option" type="button" data-mode="learn" aria-pressed="false">
+          <span class="mode-icon">📖</span>
+          <span><strong>LEARN</strong><small>Start a new language from the basics.</small></span>
+        </button>
+        <button class="mode-option" type="button" data-mode="practice" aria-pressed="false">
+          <span class="mode-icon">⚡</span>
+          <span><strong>PRACTISE</strong><small>Sharpen skills you already know.</small></span>
+        </button>
+      </div>
+
+      <div class="picker-language-heading"><strong>Choose your language</strong><small id="languagePrompt">Pick one to continue.</small></div>
+      <div class="language-options" role="group" aria-label="Choose a programming language">
+        <button class="language-option" type="button" data-language="python" aria-pressed="false"><span>🐍</span> Python</button>
+        <button class="language-option" type="button" data-language="javascript" aria-pressed="false"><span>⚡</span> JavaScript</button>
+        <button class="language-option" type="button" data-language="html-css" aria-pressed="false"><span>🌐</span> HTML &amp; CSS</button>
+        <button class="language-option" type="button" data-language="java" aria-pressed="false"><span>☕</span> Java</button>
+      </div>
+
+      <p class="picker-feedback" id="pickerFeedback" role="status" aria-live="polite">Choose a goal and language to continue.</p>
+      <button class="picker-continue" id="continueAdventureButton" type="button" disabled>LET'S GO <span>→</span></button>
+      <button class="picker-later" id="maybeLaterButton" type="button">Maybe later</button>
+    </div>
+  </section>
+
   <header class="site-header">
     <a class="brand" href="#" aria-label="ByteQuest home">
       <span class="brand-mark"><i></i><i></i><i></i><i></i></span>
@@ -28,7 +77,7 @@
       <button class="profile-button" id="profileButton" aria-expanded="false" aria-controls="profileMenu"><span class="profile-avatar">B</span><span class="profile-label">My space</span><span aria-hidden="true">⌄</span></button>
       <div class="profile-menu" id="profileMenu" hidden>
         <strong>Hey, explorer!</strong>
-        <p>Your progress is saved on this device for now. Accounts are coming later.</p>
+        <p>Your progress is saved on this device for now. Accounts are coming later.</p><button class="replay-intro-button" id="replayIntroButton" type="button">↻ Replay the opening</button>
       </div>
     </div>
   </header>
