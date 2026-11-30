@@ -456,7 +456,7 @@ body > main,body > footer.site-footer{display:none!important}
    ByteQuest interaction + dimensional map
    ========================================= */
 button{position:relative;isolation:isolate;overflow:hidden;transform:translateZ(0);transition:transform .18s cubic-bezier(.2,.8,.2,1),filter .18s,box-shadow .18s}
-button:active{transform:scale(.94)!important;filter:brightness(1.15)}
+button:active{scale:.94;filter:brightness(1.15)}
 .button-ripple{position:absolute;z-index:10;pointer-events:none;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle,#fff9 0%,#fff5 35%,transparent 72%);transform:translate(-50%,-50%) scale(0);animation:button-ripple-pop .48s ease-out forwards}
 @keyframes button-ripple-pop{0%{opacity:.9;transform:translate(-50%,-50%) scale(.2)}65%{opacity:.55}100%{opacity:0;transform:translate(-50%,-50%) scale(13)}}
 .button-pop{animation:button-pop .24s cubic-bezier(.2,.9,.25,1.25)}
