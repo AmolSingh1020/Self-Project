@@ -388,3 +388,4 @@ body.world-transition-active{overflow:hidden}
 .intro-artwork-fallback{isolation:isolate}
 .intro-artwork-fallback::before{content:"SKIP INTRO";position:absolute;right:3%;top:4%;z-index:1;border:1px solid #ffffff55;border-radius:20px;padding:9px 13px;color:#fff;font-size:9px;font-weight:800;letter-spacing:1px}
 .intro-artwork-fallback::after{content:"ENTER THE REALM  →";position:absolute;left:50%;bottom:8%;z-index:1;transform:translateX(-50%);padding:14px 28px;border-radius:11px;background:#d8f36a;color:#27243c;font-size:11px;font-weight:900;letter-spacing:1px;white-space:nowrap;box-shadow:0 5px 0 #9bb93f}
+\n/* My Journeys navigation control */\n.journey-nav-button { border:0; background:transparent; font:inherit; cursor:pointer; color:inherit; padding:0; }\n.journey-nav-button:hover { color:var(--accent, #8b62e8); }\n
