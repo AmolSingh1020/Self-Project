@@ -125,6 +125,44 @@
   let activeChallenge = "loop";
 
   const byId = id => document.getElementById(id);
+  // One shared soundtrack follows the adventure after the first deliberate interaction.
+  const backgroundMusic = byId("backgroundMusic");
+  const musicToggleButtons = [...document.querySelectorAll("[data-music-toggle]")];
+  let musicEnabled = false;
+  let musicStarted = false;
+  function refreshMusicButtons() {
+    musicToggleButtons.forEach(button => {
+      button.textContent = musicEnabled ? "♫ MUSIC ON" : "♫ MUSIC OFF";
+      button.setAttribute("aria-pressed", String(musicEnabled));
+      button.classList.toggle("is-playing", musicEnabled);
+    });
+  }
+  async function startBackgroundMusic() {
+    if (!backgroundMusic || musicEnabled) return;
+    backgroundMusic.volume = 0.28;
+    try {
+      await backgroundMusic.play();
+      musicEnabled = true;
+      musicStarted = true;
+    } catch {
+      musicEnabled = false;
+      musicToggleButtons.forEach(button => { button.textContent = "♫ ADD TRACK"; });
+    }
+    refreshMusicButtons();
+  }
+  function toggleBackgroundMusic() {
+    if (!backgroundMusic) return;
+    if (musicEnabled) {
+      backgroundMusic.pause();
+      musicEnabled = false;
+      refreshMusicButtons();
+    } else {
+      startBackgroundMusic();
+    }
+  }
+  musicToggleButtons.forEach(button => button.addEventListener("click", toggleBackgroundMusic));
+  backgroundMusic?.addEventListener("ended", () => { musicEnabled = false; refreshMusicButtons(); });
+
 
   // Global button feedback: a short synthetic pop and a visible ripple for every button.
   let clickAudioContext = null;
@@ -562,6 +600,7 @@
   });
 
   byId("journeysNavButton").addEventListener("click", () => {
+    startBackgroundMusic();
     // Re-open the world chooser at any time without replaying the cinematic.
     try { selectedMode = localStorage.getItem("bytequest-selected-mode-v1") || ""; selectedLanguage = localStorage.getItem("bytequest-selected-language-v1") || ""; } catch { selectedMode = ""; selectedLanguage = ""; }
     document.querySelectorAll("[data-mode]").forEach(option => { const active = option.dataset.mode === selectedMode; option.setAttribute("aria-pressed", String(active)); option.classList.toggle("is-selected", active); });
@@ -570,12 +609,13 @@
     showAdventurePicker();
   });
 
-  byId("enterRealmButton").addEventListener("click", showAdventurePicker);
-  byId("skipIntroButton").addEventListener("click", showAdventurePicker);
+  byId("enterRealmButton").addEventListener("click", () => { startBackgroundMusic(); showAdventurePicker(); });
+  byId("skipIntroButton").addEventListener("click", () => { startBackgroundMusic(); showAdventurePicker(); });
   byId("closePickerButton").addEventListener("click", closeAdventurePicker);
   byId("maybeLaterButton").addEventListener("click", closeAdventurePicker);
 
   byId("continueAdventureButton").addEventListener("click", () => {
+    startBackgroundMusic();
     if (!selectedMode || !selectedLanguage) return;
 
     try {
