@@ -22,11 +22,14 @@
         <strong>THE CODE REALM IS CALLING</strong>
         <small>Opening artwork could not be loaded. Refresh to try again.</small>
       </div>
+      <button class="music-toggle intro-music-toggle" type="button" data-music-toggle aria-pressed="false">♫ MUSIC OFF</button>
       <button class="intro-hitbox intro-enter-hitbox" id="enterRealmButton" type="button" aria-label="Enter the Realm"></button>
       <button class="intro-hitbox intro-skip-hitbox" id="skipIntroButton" type="button" aria-label="Skip introduction"></button>
     </div>
     
   </section>
+
+  <audio id="backgroundMusic" src="assets/bytequest-theme.mp3" preload="none" loop></audio>
 
   <section class="adventure-picker" id="adventurePicker" hidden aria-label="Choose your adventure">
     <div class="picker-backdrop" id="pickerBackdrop"></div>
@@ -34,6 +37,7 @@
     <div class="picker-panel picker-panel-v2" role="dialog" aria-modal="true" aria-labelledby="pickerTitle">
       <div class="picker-topline">
         <div class="picker-worldmark"><span>✦</span> BYTEQUEST PORTAL <small>CHOOSE YOUR NEXT ADVENTURE</small></div>
+        <button class="music-toggle picker-music-toggle" type="button" data-music-toggle aria-pressed="false">♫ MUSIC OFF</button>
         <button class="picker-close" id="closePickerButton" type="button" aria-label="Close selection">×</button>
       </div>
       <div class="picker-layout">
@@ -225,7 +229,7 @@
         <div class="map-chapter-progress">
           <span>CHAPTER 01</span>
           <strong id="pythonMapProgress">0 / 8 levels</strong>
-          <div class="chapter-progress-track"><i id="pythonChapterProgress"></i></div>
+          <div class="chapter-progress-track"><i id="pythonChapterProgress"></i></div><button class="music-toggle map-music-toggle" type="button" data-music-toggle aria-pressed="false">♫ MUSIC OFF</button>
         </div>
       </header>
 
