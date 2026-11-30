@@ -291,6 +291,15 @@
       : `Locked for now. Complete the earlier levels to reach ${level.title}.`;
   }
 
+
+  function focusPythonMapNode(levelNumber) {
+    const viewport = byId("pythonMapViewport");
+    const node = document.querySelector('[data-python-level="' + levelNumber + '"]');
+    if (!viewport || !node) return;
+    const target = Math.max(0, node.offsetTop - viewport.clientHeight * 0.38);
+    viewport.scrollTo({ top: target, behavior: "smooth" });
+  }
+
   function enterPythonPeaks() {
     const entry = byId("pythonEntry");
     const mapDialog = byId("pythonMapDialog");
@@ -310,22 +319,27 @@
       entry.setAttribute("aria-hidden", "true");
       document.body.classList.remove("world-transition-active");
       if (!mapDialog.open) mapDialog.showModal();
-      byId("pythonMapViewport").scrollTop = 0;
       renderPythonLevel(1);
+      focusPythonMapNode(1);
       pythonEntryTimer = null;
     }, 1250);
   }
 
   document.querySelectorAll("[data-python-level]").forEach(node => {
-    node.addEventListener("click", () => renderPythonLevel(Number(node.dataset.pythonLevel)));
+    node.addEventListener("click", () => {
+      const levelNumber = Number(node.dataset.pythonLevel);
+      renderPythonLevel(levelNumber);
+      focusPythonMapNode(levelNumber);
+    });
   });
 
   byId("closePythonMap").addEventListener("click", () => {
     byId("pythonMapDialog").close();
+    showAdventurePicker();
   });
 
   byId("pythonMapDialog").addEventListener("click", event => {
-    if (event.target === byId("pythonMapDialog")) byId("pythonMapDialog").close();
+    if (event.target === byId("pythonMapDialog")) { byId("pythonMapDialog").close(); showAdventurePicker(); }
   });
 
   byId("startPythonLevel").addEventListener("click", () => {
