@@ -41,7 +41,7 @@ self.onmessage = async event => {
 
     let errorText = "";
     try {
-      await pyodide.runPythonAsync(String(message.code || ""));
+      await pyodide.runPythonAsync(sourceCode);
     } catch (error) {
       errorText = String(error && error.message || error);
     } finally {
