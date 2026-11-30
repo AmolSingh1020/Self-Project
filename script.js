@@ -63,49 +63,81 @@
       title: "First Steps", kind: "Concept", unlocked: true, xp: "+40 XP",
       description: "Meet Python, send messages to the screen, and run your very first program.",
       topics: ["What Python is", "print() and text", "Your first program"],
-      briefing: "Your first mission is to make Python speak. You will meet the print() function, display text, and understand how a simple Python file runs."
+      briefing: "Your first mission is to make Python speak. You will meet the print() function, display text, and understand how a simple Python file runs.",
+      challengeTitle: "Send a welcome message",
+      challengePrompt: "Write a Python program that prints exactly the welcome message shown in the output target.",
+      starterCode: 'print("Hello, ByteQuest!")',
+      expectedOutput: "Hello, ByteQuest!"
     },
     2: {
       title: "Variable Village", kind: "Concept", unlocked: false, xp: "+50 XP",
       description: "Give information a name and learn how programs remember values.",
       topics: ["Creating variables", "Naming values", "Updating stored information"],
-      briefing: "Learn how to store and update information using variables. This level unlocks after First Steps."
+      briefing: "Learn how to store and update information using variables. This level unlocks after First Steps.",
+      challengeTitle: "Welcome the hero",
+      challengePrompt: 'Create a variable named hero containing "BYTE", then use it to print the welcome message.',
+      starterCode: 'hero = "BYTE"\nprint("Welcome, " + hero + "!")',
+      expectedOutput: "Welcome, BYTE!"
     },
     3: {
       title: "Data Type Grove", kind: "Concept", unlocked: false, xp: "+50 XP",
       description: "Explore the different kinds of values your programs can work with.",
       topics: ["Strings", "Integers and floats", "Booleans", "Type conversion"],
-      briefing: "Discover how text, whole numbers, decimal numbers and true/false values behave."
+      briefing: "Discover how text, whole numbers, decimal numbers and true/false values behave.",
+      challengeTitle: "Turn text into a number",
+      challengePrompt: 'The value "12" is text. Convert it to an integer, add 8, and print the result.',
+      starterCode: 'number_text = "12"\nnumber = int(number_text)\nprint(number + 8)',
+      expectedOutput: "20"
     },
     4: {
       title: "Operator Outpost", kind: "Challenge", unlocked: false, xp: "+60 XP",
       description: "Use operators to calculate, compare and combine values.",
       topics: ["Arithmetic operators", "Comparison operators", "Logical operators"],
-      briefing: "Put your values to work with calculations and comparisons. This stop builds on variables and data types."
+      briefing: "Put your values to work with calculations and comparisons. This stop builds on variables and data types.",
+      challengeTitle: "Calculate the crystal cost",
+      challengePrompt: "A crystal costs 7 coins. Create price and quantity variables for 4 crystals, then print the total cost.",
+      starterCode: "price = 7\nquantity = 4\nprint(price * quantity)",
+      expectedOutput: "28"
     },
     5: {
       title: "Condition Caverns", kind: "Concept", unlocked: false, xp: "+60 XP",
       description: "Teach your program how to make decisions when the path splits.",
       topics: ["if statements", "else and elif", "Combining conditions"],
-      briefing: "Guide your program through branching paths by checking conditions and choosing what happens next."
+      briefing: "Guide your program through branching paths by checking conditions and choosing what happens next.",
+      challengeTitle: "Open the mountain gate",
+      challengePrompt: "Check whether key equals 42. Print Door unlocked when it does, otherwise print Try again.",
+      starterCode: 'key = 42\nif key == 42:\n    print("Door unlocked")\nelse:\n    print("Try again")',
+      expectedOutput: "Door unlocked"
     },
     6: {
       title: "Looping River", kind: "Mini-game", unlocked: false, xp: "+70 XP",
       description: "Repeat actions without writing the same instruction over and over.",
       topics: ["for loops", "while loops", "Loop ranges", "Avoiding endless loops"],
-      briefing: "Help BYTE cross the river by repeating actions with for and while loops."
+      briefing: "Help BYTE cross the river by repeating actions with for and while loops.",
+      challengeTitle: "Count the stepping stones",
+      challengePrompt: "Use a for loop to print the numbers 1 through 5, one number on each line.",
+      starterCode: "for number in range(1, 6):\n    print(number)",
+      expectedOutput: "1\n2\n3\n4\n5"
     },
     7: {
       title: "Function Fortress", kind: "Concept", unlocked: false, xp: "+80 XP",
       description: "Build reusable blocks of code and bring your skills together.",
       topics: ["Defining functions", "Parameters", "Return values", "Reusing code"],
-      briefing: "Create your own tools with functions, pass in information, and return useful results."
+      briefing: "Create your own tools with functions, pass in information, and return useful results.",
+      challengeTitle: "Build a doubling spell",
+      challengePrompt: "Write a function named double that returns a number multiplied by 2. Call it with 6 and print the result.",
+      starterCode: "def double(number):\n    return number * 2\n\nprint(double(6))",
+      expectedOutput: "12"
     },
     8: {
       title: "The Guardian's Gate", kind: "Chapter Boss", unlocked: false, xp: "BOSS REWARD",
       description: "Face the guardian with a coding challenge that combines the skills from this chapter.",
       topics: ["Variables and data types", "Conditions and operators", "Loops and functions"],
-      briefing: "The guardian's challenge will combine the concepts from the whole chapter. Clear the earlier levels to unlock the arena."
+      briefing: "The guardian's challenge will combine the concepts from the whole chapter. Clear the earlier levels to unlock the arena.",
+      challengeTitle: "Guardian challenge: sum the even crystals",
+      challengePrompt: "Use a loop and an if statement to add only the even numbers in the list, then print the total. The list is [4, 7, 2, 9, 6].",
+      starterCode: "crystals = [4, 7, 2, 9, 6]\ntotal = 0\nfor crystal in crystals:\n    if crystal % 2 == 0:\n        total += crystal\nprint(total)",
+      expectedOutput: "12"
     }
   };
 
@@ -364,6 +396,15 @@
     byId("selectedLevelNumber").textContent = isBoss ? "CHAPTER BOSS" : `LEVEL ${String(levelNumber).padStart(2, "0")} · ${level.kind.toUpperCase()}`;
     byId("selectedLevelTitle").textContent = level.title;
     byId("selectedLevelDescription").textContent = level.description;
+    byId("selectedLevelChallengeTitle").textContent = level.challengeTitle;
+    byId("selectedLevelChallengePrompt").textContent = level.challengePrompt;
+    byId("selectedLevelExpectedOutput").textContent = level.expectedOutput;
+    // Each map level loads its own editable starter program into Code Lab.
+    byId("pythonCodeEditor").value = level.starterCode;
+    byId("pythonProgramInput").value = "";
+    byId("pythonProgramOutput").textContent = "Starter code loaded. Run it, then edit it to complete the mission.";
+    byId("compilerJudgeFeedback").textContent = "Run your code to check it against this mission's output target.";
+    byId("compilerJudgeFeedback").dataset.state = "idle";
     byId("selectedLevelXP").textContent = level.xp.startsWith("+") ? `✨ ${level.xp}` : "⚔ BOSS REWARD";
 
     const topicList = byId("selectedLevelTopics");
@@ -600,7 +641,20 @@
           if (message.error) parts.push("ERROR\n" + message.error);
           pythonProgramOutput.textContent = parts.length ? parts.join("\n") : "(Program finished with no printed output.)";
           compilerExecutionTime.textContent = Number.isFinite(message.elapsed) ? message.elapsed + " ms" : "";
-          compilerRunHint.textContent = message.error ? "Execution finished with an error" : "Execution finished";
+          const exercise = pythonLevels[selectedPythonLevel];
+          if (message.error) {
+            compilerRunHint.textContent = "Execution finished with an error";
+            compilerJudgeFeedback.textContent = "Python reported an error. Fix the code and run it again.";
+            compilerJudgeFeedback.dataset.state = "fail";
+          } else {
+            const normalizeOutput = value => String(value || "").replace(/\\r\\n/g, "\\n").replace(/\\s+$/g, "");
+            const passed = normalizeOutput(message.stdout) === normalizeOutput(exercise.expectedOutput);
+            compilerRunHint.textContent = passed ? "Mission passed!" : "Execution finished";
+            compilerJudgeFeedback.textContent = passed
+              ? "✓ Mission complete — your output matches the target for " + exercise.challengeTitle + "."
+              : "Not quite yet. Compare your program output with the mission target on the map, then try again.";
+            compilerJudgeFeedback.dataset.state = passed ? "pass" : "fail";
+          }
         }
       };
       pythonWorker.onerror = event => {
@@ -631,6 +685,8 @@
     pythonCodeEditor.value = starterPythonCode;
     pythonProgramInput.value = "";
     pythonProgramOutput.textContent = "Example restored. Press Run code when ready.";
+    compilerJudgeFeedback.textContent = "Run your code to check it against this mission's output target.";
+    compilerJudgeFeedback.dataset.state = "idle";
     compilerExecutionTime.textContent = "";
   });
   runPythonCodeButton.addEventListener("click", () => {
