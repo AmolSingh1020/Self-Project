@@ -125,44 +125,53 @@
   let activeChallenge = "loop";
 
   const byId = id => document.getElementById(id);
-  // One shared soundtrack follows the adventure after the first deliberate interaction.
+  // Shared soundtrack with synchronized controls and a useful missing-file state.
   const backgroundMusic = byId("backgroundMusic");
   const musicToggleButtons = [...document.querySelectorAll("[data-music-toggle]")];
   let musicEnabled = false;
-  let musicStarted = false;
   function refreshMusicButtons() {
     musicToggleButtons.forEach(button => {
       button.textContent = musicEnabled ? "♫ MUSIC ON" : "♫ MUSIC OFF";
       button.setAttribute("aria-pressed", String(musicEnabled));
       button.classList.toggle("is-playing", musicEnabled);
+      button.dataset.musicState = musicEnabled ? "on" : "off";
     });
   }
   async function startBackgroundMusic() {
-    if (!backgroundMusic || musicEnabled) return;
-    backgroundMusic.volume = 0.28;
+    if (!backgroundMusic) return;
+    backgroundMusic.volume = 0.3;
     try {
       await backgroundMusic.play();
       musicEnabled = true;
-      musicStarted = true;
+      refreshMusicButtons();
     } catch {
       musicEnabled = false;
-      musicToggleButtons.forEach(button => { button.textContent = "♫ ADD TRACK"; });
+      musicToggleButtons.forEach(button => {
+        button.textContent = "♫ ADD MUSIC FILE";
+        button.setAttribute("aria-pressed", "false");
+      });
     }
+  }
+  function stopBackgroundMusic() {
+    backgroundMusic?.pause();
+    musicEnabled = false;
     refreshMusicButtons();
   }
   function toggleBackgroundMusic() {
     if (!backgroundMusic) return;
-    if (musicEnabled) {
-      backgroundMusic.pause();
-      musicEnabled = false;
-      refreshMusicButtons();
-    } else {
-      startBackgroundMusic();
-    }
+    if (!backgroundMusic.paused && musicEnabled) stopBackgroundMusic();
+    else startBackgroundMusic();
   }
   musicToggleButtons.forEach(button => button.addEventListener("click", toggleBackgroundMusic));
-  backgroundMusic?.addEventListener("ended", () => { musicEnabled = false; refreshMusicButtons(); });
-
+  backgroundMusic?.addEventListener("play", () => { musicEnabled = true; refreshMusicButtons(); });
+  backgroundMusic?.addEventListener("pause", () => { musicEnabled = false; refreshMusicButtons(); });
+  backgroundMusic?.addEventListener("error", () => {
+    musicEnabled = false;
+    musicToggleButtons.forEach(button => {
+      button.textContent = "♫ ADD MUSIC FILE";
+      button.setAttribute("aria-pressed", "false");
+    });
+  });
 
   // Global button feedback: a short synthetic pop and a visible ripple for every button.
   let clickAudioContext = null;
@@ -520,6 +529,116 @@
       mobileMenu.setAttribute("aria-expanded", "false");
       mobileMenu.textContent = "☰";
     });
+  });
+
+
+  // Real Python execution in a dedicated Worker via Pyodide.
+  const pythonCompilerDialog = byId("pythonCompilerDialog");
+  const pythonCodeEditor = byId("pythonCodeEditor");
+  const pythonProgramInput = byId("pythonProgramInput");
+  const pythonProgramOutput = byId("pythonProgramOutput");
+  const pythonEngineStatus = byId("pythonEngineStatus");
+  const runPythonCodeButton = byId("runPythonCode");
+  const compilerRunHint = byId("compilerRunHint");
+  const compilerExecutionTime = byId("compilerExecutionTime");
+  const starterPythonCode = pythonCodeEditor.value;
+  let pythonWorker = null;
+  let pythonWorkerReady = false;
+  let pythonRunTimer = null;
+
+  function setPythonEngineStatus(message, state = "loading") {
+    pythonEngineStatus.textContent = message;
+    pythonEngineStatus.dataset.state = state;
+    compilerRunHint.textContent = state === "ready" ? "Ready to run" : message;
+  }
+
+  function startPythonEngine() {
+    if (pythonWorker || pythonWorkerReady) return;
+    if (!("Worker" in window)) {
+      setPythonEngineStatus("This browser does not support Web Workers", "error");
+      return;
+    }
+    setPythonEngineStatus("Loading Python runtime…", "loading");
+    pythonProgramOutput.textContent = "Preparing Python. The first load downloads the runtime and may take a little longer.";
+    try {
+      pythonWorker = new Worker("python-worker.js");
+      pythonWorker.onmessage = event => {
+        const message = event.data || {};
+        if (message.type === "ready") {
+          pythonWorkerReady = true;
+          runPythonCodeButton.disabled = false;
+          setPythonEngineStatus("Python ready", "ready");
+          pythonProgramOutput.textContent = "Python is ready. Press Run code to execute your program.";
+          return;
+        }
+        if (message.type === "load-error") {
+          setPythonEngineStatus("Could not load Python runtime", "error");
+          pythonProgramOutput.textContent = message.error || "The Python runtime could not be downloaded. Check your connection and try again.";
+          pythonWorker?.terminate();
+          pythonWorker = null;
+          pythonWorkerReady = false;
+          return;
+        }
+        if (message.type === "result") {
+          window.clearTimeout(pythonRunTimer);
+          pythonRunTimer = null;
+          runPythonCodeButton.disabled = false;
+          const parts = [];
+          if (message.stdout) parts.push(message.stdout);
+          if (message.stderr) parts.push("STDERR\n" + message.stderr);
+          if (message.error) parts.push("ERROR\n" + message.error);
+          pythonProgramOutput.textContent = parts.length ? parts.join("\n") : "(Program finished with no printed output.)";
+          compilerExecutionTime.textContent = Number.isFinite(message.elapsed) ? message.elapsed + " ms" : "";
+          compilerRunHint.textContent = message.error ? "Execution finished with an error" : "Execution finished";
+        }
+      };
+      pythonWorker.onerror = event => {
+        window.clearTimeout(pythonRunTimer);
+        runPythonCodeButton.disabled = false;
+        setPythonEngineStatus("Python worker error", "error");
+        pythonProgramOutput.textContent = event.message || "The Python worker stopped unexpectedly.";
+        pythonWorker?.terminate();
+        pythonWorker = null;
+        pythonWorkerReady = false;
+      };
+      pythonWorker.postMessage({ type: "init" });
+    } catch (error) {
+      setPythonEngineStatus("Could not start Python runtime", "error");
+      pythonProgramOutput.textContent = String(error);
+    }
+  }
+
+  byId("openPythonCompiler").addEventListener("click", () => {
+    if (!pythonCompilerDialog.open) pythonCompilerDialog.showModal();
+    startPythonEngine();
+  });
+  byId("closePythonCompiler").addEventListener("click", () => pythonCompilerDialog.close());
+  pythonCompilerDialog.addEventListener("click", event => {
+    if (event.target === pythonCompilerDialog) pythonCompilerDialog.close();
+  });
+  byId("resetPythonCode").addEventListener("click", () => {
+    pythonCodeEditor.value = starterPythonCode;
+    pythonProgramInput.value = "";
+    pythonProgramOutput.textContent = "Example restored. Press Run code when ready.";
+    compilerExecutionTime.textContent = "";
+  });
+  runPythonCodeButton.addEventListener("click", () => {
+    if (!pythonWorker || !pythonWorkerReady || runPythonCodeButton.disabled) return;
+    runPythonCodeButton.disabled = true;
+    pythonProgramOutput.textContent = "Running your Python program…";
+    compilerRunHint.textContent = "Executing…";
+    compilerExecutionTime.textContent = "";
+    pythonWorker.postMessage({ type: "run", code: pythonCodeEditor.value, stdin: pythonProgramInput.value });
+    pythonRunTimer = window.setTimeout(() => {
+      pythonWorker?.terminate();
+      pythonWorker = null;
+      pythonWorkerReady = false;
+      runPythonCodeButton.disabled = true;
+      setPythonEngineStatus("Execution timed out", "error");
+      pythonProgramOutput.textContent = "Execution stopped after 12 seconds. Check for an accidental infinite loop. Reopen Code Lab to restart Python.";
+      compilerExecutionTime.textContent = "12,000 ms limit";
+      startPythonEngine();
+    }, 12000);
   });
 
 
