@@ -36,7 +36,7 @@ self.onmessage = async event => {
     const inputBytes = new TextEncoder().encode(String(message.stdin || "") + "\n");
     let inputPosition = 0;
     pyodide.setStdin({
-      stdin: () => inputPosition < inputBytes.length ? inputBytes[inputPosition++] : -1
+      stdin: () => inputPosition < inputBytes.length ? inputBytes[inputPosition++] : null
     });
 
     let errorText = "";
@@ -45,7 +45,7 @@ self.onmessage = async event => {
     } catch (error) {
       errorText = String(error && error.message || error);
     } finally {
-      pyodide.setStdin({ stdin: () => -1 });
+      pyodide.setStdin({ stdin: () => null });
     }
 
     self.postMessage({
