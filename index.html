@@ -374,11 +374,20 @@
           <ul class="level-topic-list" id="selectedLevelTopics">
             <li>What is Python?</li><li>Using print()</li><li>Your first program</li>
           </ul>
+          <section class="level-mission-card" aria-live="polite">
+            <div class="mission-card-kicker">✦ CODING MISSION</div>
+            <h4 id="selectedLevelChallengeTitle">Your first Python task</h4>
+            <p id="selectedLevelChallengePrompt">Write a program that prints a welcome message.</p>
+            <div class="mission-target">
+              <span>OUTPUT TARGET</span>
+              <pre id="selectedLevelExpectedOutput">Hello, ByteQuest!</pre>
+            </div>
+          </section>
           <div class="level-panel-footer">
             <span class="panel-xp" id="selectedLevelXP">✨ +40 XP</span>
             <button class="level-start-button" id="startPythonLevel" type="button">Preview level <span>→</span></button>
           </div>
-          <button class="open-python-compiler" id="openPythonCompiler" type="button"><span>⌨</span> Open Python Code Lab <b>↗</b></button>
+          <button class="open-python-compiler" id="openPythonCompiler" type="button"><span>⌨</span> Solve this in Python Code Lab <b>↗</b></button>
           <div class="level-preview-content" id="levelPreviewContent" hidden><strong>Mission briefing</strong><p id="levelPreviewText">Get comfortable with Python print() and run your first tiny program.</p></div><p class="level-panel-note" id="levelPanelNote">Your adventure begins here. Complete this level to unlock the next stop.</p>
         </aside>
       </div>
@@ -408,6 +417,7 @@ print("Welcome to Python Peaks.")</textarea>
           <div class="compiler-run-row"><button id="runPythonCode" class="compiler-run" type="button" disabled><span>▶</span> Run code</button><span id="compilerRunHint">Loading Python runtime…</span></div>
           <div class="compiler-output-heading"><span>OUTPUT</span><span id="compilerExecutionTime"></span></div>
           <pre class="compiler-output" id="pythonProgramOutput" aria-live="polite">Your program output will appear here.</pre>
+          <div class="compiler-judge-feedback" id="compilerJudgeFeedback" role="status" aria-live="polite">Choose a Python Peaks mission, then run your code to check it.</div>
         </section>
       </div>
       <footer class="compiler-footer"><span>Powered by Pyodide · Python running locally in your browser</span><span>Your code is not sent to a server.</span></footer>
