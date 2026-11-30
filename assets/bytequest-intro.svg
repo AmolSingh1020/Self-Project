@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#44366f"/><stop offset=".55" stop-color="#8577c9"/><stop offset="1" stop-color="#f5bd83"/></linearGradient>
+ <linearGradient id="mount" x2="0" y2="1"><stop stop-color="#e9e5ff"/><stop offset="1" stop-color="#7d71b6"/></linearGradient>
+ <linearGradient id="grass" x2="0" y2="1"><stop stop-color="#b5e57c"/><stop offset="1" stop-color="#428e61"/></linearGradient>
+ <filter id="shadow"><feGaussianBlur stdDeviation="15"/></filter>
+ </defs>
+ <rect width="1600" height="900" fill="url(#sky)"/>
+ <circle cx="1270" cy="170" r="100" fill="#ffe3a2"/><circle cx="1270" cy="170" r="140" fill="#ffe3a2" opacity=".16"/>
+ <g fill="#fff" opacity=".55"><path d="M170 190q0-40 48-40 22-50 80-12 53-3 55 45H170z"/><path d="M830 120q0-35 45-35 20-45 70-10 50-3 55 45H830z"/></g>
+ <g fill="#8c83ce"><path d="M0 540 240 260 470 550 680 220 950 570 1170 280 1600 580V900H0z"/></g>
+ <g fill="url(#mount)"><path d="M90 640 380 310 650 640z"/><path d="M490 650 800 230 1120 650z"/><path d="M990 660 1260 300 1530 660z"/></g>
+ <g fill="#fff" opacity=".8"><path d="M380 310 310 390 380 365 435 395z"/><path d="M800 230 715 345 800 310 870 355z"/><path d="M1260 300 1180 405 1260 375 1340 410z"/></g>
+ <path d="M0 630 Q260 520 520 640T1050 610T1600 640V900H0Z" fill="#5978a9"/>
+ <path d="M0 730 Q280 600 560 730T1100 690T1600 740V900H0Z" fill="url(#grass)"/>
+ <g stroke="#fff3bc" stroke-width="12" stroke-linecap="round" fill="none" opacity=".75"><path d="M150 770q200-160 400-65t280-85 340 100"/><path d="M1100 770q100-50 160-150"/></g>
+ <g transform="translate(1040 495)">
+  <ellipse cx="160" cy="285" rx="210" ry="48" fill="#30234f" opacity=".3" filter="url(#shadow)"/>
+  <!-- monster -->
+  <path d="M110 90 Q30 10 0 60 Q45 120 75 170 L35 250 Q95 330 225 300 Q330 270 290 170 Q355 90 285 55 Q225 0 110 90Z" fill="#6242a2" stroke="#392b67" stroke-width="15"/>
+  <path d="M75 90 40 0 135 55 190 0 245 62 325 25 280 120" fill="#8d68c4" stroke="#392b67" stroke-width="12"/>
+  <g fill="#fff"><ellipse cx="120" cy="130" rx="38" ry="48"/><ellipse cx="240" cy="130" rx="38" ry="48"/></g><g fill="#e85f64"><ellipse cx="125" cy="150" rx="16" ry="25"/><ellipse cx="235" cy="150" rx="16" ry="25"/></g>
+  <path d="M105 215 Q180 275 255 210" fill="#2a204d" stroke="#392b67" stroke-width="12"/><g fill="#fff"><path d="M120 220 145 245 155 220 180 247 200 220 225 245 240 218"/></g>
+  <path d="M40 230 0 330 75 310 115 355" stroke="#392b67" stroke-width="35" stroke-linecap="round" fill="#6242a2"/>
+ </g>
+ <!-- frog knight -->
+ <g transform="translate(470 470)">
+  <ellipse cx="200" cy="350" rx="150" ry="40" fill="#392b5c" opacity=".28" filter="url(#shadow)"/>
+  <!-- legs -->
+  <path d="M120 250 70 325 150 350 200 280 M280 250 340 310 260 350 230 280" fill="#54b85f" stroke="#276d45" stroke-width="20" stroke-linecap="round"/>
+  <!-- body armor -->
+  <path d="M130 145 Q200 100 270 145 L300 260 Q200 310 100 260Z" fill="#d9f0b7" stroke="#477d58" stroke-width="18"/>
+  <path d="M145 180 200 210 255 180 245 260 155 260Z" fill="#7cb7d8" stroke="#3e7594" stroke-width="12"/>
+  <!-- head -->
+  <ellipse cx="200" cy="110" rx="120" ry="95" fill="#64c96f" stroke="#277447" stroke-width="18"/>
+  <g fill="#8be17d" stroke="#277447" stroke-width="12"><ellipse cx="120" cy="42" rx="44" ry="47"/><ellipse cx="280" cy="42" rx="44" ry="47"/></g>
+  <g fill="#fff"><ellipse cx="120" cy="42" rx="25" ry="28"/><ellipse cx="280" cy="42" rx="25" ry="28"/></g><g fill="#263653"><circle cx="125" cy="48" r="13"/><circle cx="275" cy="48" r="13"/></g>
+  <path d="M155 140 Q200 165 245 140" fill="none" stroke="#276d45" stroke-width="12" stroke-linecap="round"/>
+  <!-- helmet -->
+  <path d="M85 70 Q95-10 200-20 Q305-10 315 70 L280 105 120 105Z" fill="#e3e8f5" stroke="#59648e" stroke-width="17"/>
+  <path d="M110 75 Q200 35 290 75" fill="none" stroke="#8a9ac0" stroke-width="14"/>
+  <path d="M200-25 235-80 270-25" fill="#ffd86d" stroke="#9b7438" stroke-width="12"/>
+  <!-- sword and arm -->
+  <path d="M330 185 475-70" stroke="#b9c9ec" stroke-width="22" stroke-linecap="round"/><path d="M475-70 495-125 450-95Z" fill="#fff"/><path d="M300 220 360 180" stroke="#4b9b58" stroke-width="36" stroke-linecap="round"/><path d="M310 220 370 260" stroke="#c49a54" stroke-width="18" stroke-linecap="round"/>
+  <!-- shield -->
+  <path d="M30 175 Q-20 185 10 270 Q50 340 100 300 L120 230Z" fill="#ffc96b" stroke="#966d43" stroke-width="15"/><path d="M60 205 90 250 60 290 30 250Z" fill="#fff2c0"/>
+ </g>
+ <!-- scattered stars -->
+ <g fill="#fff6c6"><path d="M300 320 315 355 350 370 315 385 300 420 285 385 250 370 285 355Z"/><path d="M950 260 960 285 985 295 960 305 950 330 940 305 915 295 940 285Z"/><path d="M650 190 660 215 685 225 660 235 650 260 640 235 615 225 640 215Z"/></g>
+ <rect x="0" y="0" width="1600" height="900" fill="#2a2147" opacity=".08"/>
+ <g font-family="Verdana, sans-serif" font-weight="bold" text-anchor="middle"><rect x="440" y="760" width="720" height="90" rx="28" fill="#d8f36a" stroke="#fff" stroke-width="6"/><text x="800" y="818" font-size="36" fill="#30264c" letter-spacing="4">ENTER THE REALM  →</text><text x="1500" y="55" font-size="22" fill="#fff">SKIP INTRO</text></g>
+ <text x="800" y="105" font-family="Verdana,sans-serif" font-size="38" font-weight="bold" text-anchor="middle" fill="#fff" stroke="#514274" stroke-width="3" paint-order="stroke">BYTEQUEST · THE CODE REALM</text>
+ </svg>
