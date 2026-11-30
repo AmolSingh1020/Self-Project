@@ -1,4 +1,4 @@
-/* ByteQuest Python runner: Pyodide executes CPython-compatible Python in a Web Worker. */
+/* ByteQuest Python runner: Pyodide executes Python in an isolated Web Worker. */
 "use strict";
 const PYODIDE_VERSION = "0.27.7";
 const PYODIDE_BASE = "https://cdn.jsdelivr.net/pyodide/v" + PYODIDE_VERSION + "/full/";
@@ -23,8 +23,8 @@ self.onmessage = async event => {
     }
     return;
   }
-
   if (message.type !== "run") return;
+
   const started = Date.now();
   try {
     const pyodide = await loadPython();
@@ -47,6 +47,7 @@ self.onmessage = async event => {
     } finally {
       pyodide.setStdin({ stdin: () => -1 });
     }
+
     self.postMessage({
       type: "result",
       stdout,
@@ -55,6 +56,12 @@ self.onmessage = async event => {
       elapsed: Date.now() - started
     });
   } catch (error) {
-    self.postMessage({ type: "result", stdout: "", stderr: "", error: String(error && error.stack || error), elapsed: Date.now() - started });
+    self.postMessage({
+      type: "result",
+      stdout: "",
+      stderr: "",
+      error: String(error && error.stack || error),
+      elapsed: Date.now() - started
+    });
   }
 };
