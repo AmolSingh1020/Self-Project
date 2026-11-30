@@ -504,7 +504,16 @@
     });
   });
 
-  byId("journeysNavButton").addEventListener("click", () => {\n    // Re-open the world chooser at any time without replaying the cinematic.\n    try { selectedMode = localStorage.getItem("bytequest-selected-mode-v1") || ""; selectedLanguage = localStorage.getItem("bytequest-selected-language-v1") || ""; } catch { selectedMode = ""; selectedLanguage = ""; }\n    document.querySelectorAll("[data-mode]").forEach(option => { const active = option.dataset.mode === selectedMode; option.setAttribute("aria-pressed", String(active)); option.classList.toggle("is-selected", active); });\n    document.querySelectorAll("[data-language]").forEach(option => { const active = option.dataset.language === selectedLanguage; option.setAttribute("aria-pressed", String(active)); option.classList.toggle("is-selected", active); });\n    updatePickerContinue();\n    showAdventurePicker();\n  });\n\n  byId("enterRealmButton").addEventListener("click", showAdventurePicker);
+  byId("journeysNavButton").addEventListener("click", () => {
+    // Re-open the world chooser at any time without replaying the cinematic.
+    try { selectedMode = localStorage.getItem("bytequest-selected-mode-v1") || ""; selectedLanguage = localStorage.getItem("bytequest-selected-language-v1") || ""; } catch { selectedMode = ""; selectedLanguage = ""; }
+    document.querySelectorAll("[data-mode]").forEach(option => { const active = option.dataset.mode === selectedMode; option.setAttribute("aria-pressed", String(active)); option.classList.toggle("is-selected", active); });
+    document.querySelectorAll("[data-language]").forEach(option => { const active = option.dataset.language === selectedLanguage; option.setAttribute("aria-pressed", String(active)); option.classList.toggle("is-selected", active); });
+    updatePickerContinue();
+    showAdventurePicker();
+  });
+
+  byId("enterRealmButton").addEventListener("click", showAdventurePicker);
   byId("skipIntroButton").addEventListener("click", showAdventurePicker);
   byId("closePickerButton").addEventListener("click", closeAdventurePicker);
   byId("maybeLaterButton").addEventListener("click", closeAdventurePicker);
