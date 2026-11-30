@@ -610,3 +610,21 @@ button:focus-visible{outline:3px solid #d8f36a;outline-offset:3px}
 .compiler-output{flex:1;min-height:110px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;margin:0;padding:15px;border:1px solid #35405b;border-radius:10px;background:#0a111d;color:#bde9a4;font:11px/1.65 ui-monospace,SFMono-Regular,Menlo,monospace}
 .compiler-footer{display:flex;justify-content:space-between;gap:12px;padding:10px 17px;border-top:1px solid #ffffff18;color:#848ba5;font-size:8px;background:#151d2e}
 @media(max-width:760px){.compiler-dialog{width:100vw;height:100dvh;border-radius:0}.compiler-header{padding:14px}.compiler-workspace{grid-template-columns:1fr;grid-template-rows:minmax(210px,1fr) auto;overflow:auto}.compiler-editor-pane{border-right:0;border-bottom:1px solid #ffffff20}.python-code-editor{min-height:200px}.compiler-output-pane{min-height:290px}.compiler-footer{font-size:7px}}
+
+
+/* Journey picker: language realms are intentionally stacked, never in a 2-column grid. */
+.picker-panel-v2 .picker-realms{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:9px;
+  margin-top:15px;
+}
+.picker-panel-v2 .picker-realms .language-option{
+  width:100%;
+  min-height:86px;
+  padding:10px 15px;
+  gap:3px;
+}
+.picker-panel-v2 .picker-realms .realm-icon{font-size:24px}
+.picker-panel-v2 .picker-realms .language-option>b{font-size:15px}
+.picker-panel-v2 .picker-realms .language-option>small{font-size:9px}
