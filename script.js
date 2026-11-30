@@ -646,10 +646,10 @@
       pythonWorkerReady = false;
       runPythonCodeButton.disabled = true;
       setPythonEngineStatus("Execution timed out", "error");
-      pythonProgramOutput.textContent = "Execution stopped after 12 seconds. Check for an accidental infinite loop. Reopen Code Lab to restart Python.";
-      compilerExecutionTime.textContent = "12,000 ms limit";
+      pythonProgramOutput.textContent = "Execution stopped after 30 seconds. Check for an accidental infinite loop. Reopen Code Lab to restart Python.";
+      compilerExecutionTime.textContent = "30,000 ms limit";
       startPythonEngine();
-    }, 12000);
+    }, 30000);
   });
 
 
