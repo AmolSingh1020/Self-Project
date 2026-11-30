@@ -309,3 +309,78 @@ button{cursor:pointer}
 @media(prefers-reduced-motion:reduce){
   .entry-backdrop:after,.entry-portal span,.entry-portal b,.entry-loading i,.python-level-node.is-current .level-node-circle{animation:none!important}
 }
+
+
+/* Opening cinematic and Learn / Practise gateway */
+.intro-screen[hidden],.adventure-picker[hidden]{display:none!important}
+.intro-screen{position:fixed;inset:0;z-index:1000;background:#17142e;display:grid;place-items:center;overflow:hidden}
+.intro-stage{position:relative;width:min(100vw,177.777vh);height:min(100vh,56.25vw);aspect-ratio:16/9;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#66509a 0%,#332b5d 48%,#17142e 100%);box-shadow:0 0 90px #08071699}
+.intro-artwork{display:block;width:100%;height:100%;object-fit:contain}
+.intro-artwork-fallback{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;padding:25px;text-align:center;color:#fff;background:radial-gradient(ellipse at 50% 45%,#6d5aa7,#272244 70%,#17142e)}
+.intro-artwork-fallback[hidden]{display:none}
+.intro-artwork-fallback>span{font-size:clamp(55px,10vw,120px);letter-spacing:12px}
+.intro-artwork-fallback strong{font:600 clamp(20px,3.4vw,40px) 'Fredoka';letter-spacing:1px}
+.intro-artwork-fallback small{max-width:430px;font-size:11px;line-height:1.6;color:#ddd5f4}
+.intro-hitbox{position:absolute;z-index:2;border:0;background:transparent;border-radius:12px;padding:0}
+.intro-hitbox:focus-visible{outline:3px solid #e7f7a5;outline-offset:2px;background:#ffffff18}
+.intro-enter-hitbox{left:36%;top:79%;width:28%;height:13%}
+.intro-skip-hitbox{right:1%;top:1%;width:11%;height:9%}
+.adventure-picker{position:fixed;inset:0;z-index:1001;display:grid;place-items:center;padding:22px;overflow-y:auto;background:#16142e}
+.picker-backdrop{position:absolute;inset:-18px;background-position:center;background-size:cover;background-repeat:no-repeat;filter:blur(15px) saturate(.82);transform:scale(1.06);opacity:.8}
+.picker-shade{position:absolute;inset:0;background:linear-gradient(135deg,#18152fc9,#241b49bf 55%,#111329d9)}
+.picker-panel{position:relative;z-index:2;width:min(700px,100%);max-height:calc(100dvh - 40px);overflow-y:auto;padding:39px 42px 28px;border:1px solid #ffffff35;border-radius:25px;background:linear-gradient(145deg,#292442f5,#1d1b35f5);box-shadow:0 28px 90px #0807169c;color:#fff;text-align:center}
+.picker-close{position:absolute;right:17px;top:15px;width:33px;height:33px;border:1px solid #ffffff30;border-radius:50%;background:#ffffff12;color:#fff;font-size:22px;line-height:1}
+.picker-mascot{position:absolute;top:-31px;left:50%;transform:translateX(-50%);font-size:53px;filter:drop-shadow(0 7px 10px #05041480)}
+.picker-eyebrow{display:block;font-size:9px;letter-spacing:1.8px;font-weight:900;color:#d7c3ff;margin-top:13px}
+.picker-panel h2{font:600 clamp(25px,4vw,34px)/1.15 'Fredoka';margin:9px 0 7px}
+.picker-subtitle{margin:0;color:#c6bfd9;font-size:11px}
+.mode-options{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:25px 0 20px}
+.mode-option{display:flex;align-items:center;gap:13px;text-align:left;padding:16px 17px;border:1px solid #ffffff25;border-radius:15px;background:#ffffff0c;color:#fff;transition:border-color .2s,background .2s,transform .2s}
+.mode-option:hover{transform:translateY(-2px);border-color:#c3a8ff}
+.mode-option[aria-pressed="true"]{border-color:#d8f36a;background:linear-gradient(130deg,#d8f36a22,#a88afc20);box-shadow:inset 0 0 0 1px #d8f36a55}
+.mode-icon{width:46px;height:46px;flex:0 0 46px;display:grid;place-items:center;border-radius:13px;background:#ffffff17;font-size:25px}
+.mode-option strong,.mode-option small{display:block}
+.mode-option strong{font:600 16px 'Fredoka';letter-spacing:.5px}
+.mode-option small{font-size:9px;line-height:1.5;color:#c6bfd9;margin-top:4px}
+.picker-language-heading{display:flex;align-items:baseline;justify-content:space-between;text-align:left;margin:6px 1px 10px}
+.picker-language-heading strong{font:600 15px 'Fredoka'}
+.picker-language-heading small{font-size:9px;color:#aca4c4}
+.language-options{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.language-option{min-width:0;display:flex;align-items:center;justify-content:center;gap:7px;padding:12px 8px;border:1px solid #ffffff25;border-radius:11px;background:#ffffff0b;color:#f4f0ff;font-size:10px;font-weight:800;transition:all .18s}
+.language-option>span{font-size:19px}
+.language-option:hover{border-color:#bca4ff;background:#ffffff16}
+.language-option[aria-pressed="true"]{border-color:#d8f36a;background:#d8f36a18;box-shadow:inset 0 0 0 1px #d8f36a60;color:#f6ffd9}
+.picker-feedback{min-height:17px;margin:13px 0 10px;color:#c1b9d7;font-size:9px}
+.picker-continue{width:min(330px,100%);padding:14px 18px;border:0;border-radius:11px;background:#d8f36a;color:#27243c;font-size:11px;font-weight:900;letter-spacing:1px;box-shadow:0 5px 0 #9bb93f;transition:all .18s}
+.picker-continue:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 7px 0 #9bb93f}
+.picker-continue:disabled{opacity:.38;cursor:not-allowed;box-shadow:none}
+.picker-continue span{font-size:16px;margin-left:8px}
+.picker-later{display:block;margin:13px auto 0;border:0;background:none;color:#b9b1cf;font-size:9px;text-decoration:underline;text-underline-offset:3px}
+.replay-intro-button{display:block;margin-top:11px;padding:8px 10px;border:1px solid #e8e0d2;border-radius:8px;background:#f8f5ed;color:#6d6485;font-size:10px;font-weight:800}
+.replay-intro-button:hover{background:#f1ebff;color:#6148a9}
+body.world-transition-active{overflow:hidden}
+@media(max-width:640px){
+ .intro-stage{width:100vw;height:auto;max-height:100dvh;aspect-ratio:16/9}
+ .intro-artwork{object-fit:contain}
+ .intro-enter-hitbox{left:31%;top:77%;width:38%;height:16%}
+ .intro-skip-hitbox{right:1%;top:1%;width:16%;height:11%}
+ .adventure-picker{padding:10px}
+ .picker-panel{padding:36px 17px 22px;border-radius:20px;max-height:calc(100dvh - 20px)}
+ .picker-mascot{font-size:45px;top:-27px}
+ .picker-panel h2{font-size:25px}
+ .mode-options{gap:8px;margin:20px 0 17px}
+ .mode-option{padding:12px 10px;gap:8px}
+ .mode-icon{width:36px;height:36px;flex-basis:36px;font-size:20px}
+ .mode-option strong{font-size:14px}
+ .mode-option small{font-size:8px}
+ .language-options{grid-template-columns:repeat(2,1fr)}
+ .language-option{padding:12px 8px;font-size:10px}
+ .picker-language-heading{gap:8px;flex-wrap:wrap}
+}
+@media(max-width:370px){
+ .mode-option{flex-direction:column;text-align:center}
+ .mode-option small{max-width:125px}
+}
+@media(prefers-reduced-motion:reduce){
+ .mode-option,.picker-continue{transition:none}
+}
