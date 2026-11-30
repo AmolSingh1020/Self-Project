@@ -125,52 +125,63 @@
   let activeChallenge = "loop";
 
   const byId = id => document.getElementById(id);
-  // Shared soundtrack with synchronized controls and a useful missing-file state.
+  // Shared soundtrack with synchronized controls and a clear missing-track state.
   const backgroundMusic = byId("backgroundMusic");
   const musicToggleButtons = [...document.querySelectorAll("[data-music-toggle]")];
   let musicEnabled = false;
+  let musicFailed = false;
+
   function refreshMusicButtons() {
     musicToggleButtons.forEach(button => {
-      button.textContent = musicEnabled ? "♫ MUSIC ON" : "♫ MUSIC OFF";
+      button.textContent = musicFailed ? "♫ ADD AUDIO FILE" : (musicEnabled ? "♫ MUSIC ON" : "♫ MUSIC OFF");
       button.setAttribute("aria-pressed", String(musicEnabled));
       button.classList.toggle("is-playing", musicEnabled);
-      button.dataset.musicState = musicEnabled ? "on" : "off";
+      button.classList.toggle("music-error", musicFailed);
+      button.dataset.musicState = musicFailed ? "missing" : (musicEnabled ? "on" : "off");
     });
   }
+
   async function startBackgroundMusic() {
     if (!backgroundMusic) return;
     backgroundMusic.volume = 0.3;
+    musicFailed = false;
     try {
       await backgroundMusic.play();
       musicEnabled = true;
-      refreshMusicButtons();
     } catch {
       musicEnabled = false;
-      musicToggleButtons.forEach(button => {
-        button.textContent = "♫ ADD MUSIC FILE";
-        button.setAttribute("aria-pressed", "false");
-      });
+      musicFailed = true;
     }
+    refreshMusicButtons();
   }
+
   function stopBackgroundMusic() {
     backgroundMusic?.pause();
     musicEnabled = false;
+    musicFailed = false;
     refreshMusicButtons();
   }
+
   function toggleBackgroundMusic() {
     if (!backgroundMusic) return;
     if (!backgroundMusic.paused && musicEnabled) stopBackgroundMusic();
     else startBackgroundMusic();
   }
+
   musicToggleButtons.forEach(button => button.addEventListener("click", toggleBackgroundMusic));
-  backgroundMusic?.addEventListener("play", () => { musicEnabled = true; refreshMusicButtons(); });
-  backgroundMusic?.addEventListener("pause", () => { musicEnabled = false; refreshMusicButtons(); });
+  backgroundMusic?.addEventListener("play", () => {
+    musicEnabled = true;
+    musicFailed = false;
+    refreshMusicButtons();
+  });
+  backgroundMusic?.addEventListener("pause", () => {
+    musicEnabled = false;
+    refreshMusicButtons();
+  });
   backgroundMusic?.addEventListener("error", () => {
     musicEnabled = false;
-    musicToggleButtons.forEach(button => {
-      button.textContent = "♫ ADD MUSIC FILE";
-      button.setAttribute("aria-pressed", "false");
-    });
+    musicFailed = true;
+    refreshMusicButtons();
   });
 
   // Global button feedback: a short synthetic pop and a visible ripple for every button.
