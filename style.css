@@ -650,3 +650,22 @@ button:focus-visible{outline:3px solid #d8f36a;outline-offset:3px}
 .compiler-judge-feedback[data-state="fail"]{border-color:#e59a8066;background:#4d2a3652;color:#ffd0c2}
 .python-level-node.is-complete .level-node-circle{border-color:#f1d577;background:#f1d577;color:#34284a}
 .python-level-node.is-complete .level-node-status{color:#f1d577}
+
+/* Code Lab v2: mission and concept panels on the left; editable runner on the right. */
+.compiler-workspace-v2{grid-template-columns:minmax(300px,.85fr) minmax(450px,1.15fr);}
+.compiler-mission-pane{display:flex;flex-direction:column;gap:14px;min-height:0;padding:16px;overflow:auto;border-right:1px solid #ffffff20;background:#151d2e}
+.compiler-mission-box,.compiler-explanation-box{border:1px solid #39415b;border-radius:14px;background:linear-gradient(145deg,#1c263b,#171e31);padding:16px;color:#e9e5f6}
+.compiler-mission-box{flex:1.15;min-height:190px}
+.compiler-explanation-box{flex:.85;min-height:150px;background:linear-gradient(145deg,#292246,#1c2538)}
+.compiler-mission-box h3,.compiler-explanation-box h3{font:600 19px Fredoka;margin:13px 0 8px;color:#fff}
+.compiler-mission-box p,.compiler-explanation-box p{font-size:12px;line-height:1.65;color:#c2c0d5;white-space:pre-wrap}
+.compiler-expected{margin-top:14px;padding:12px;border-radius:10px;background:#0a111d;border:1px solid #39415b}
+.compiler-expected span{display:block;font-size:9px;letter-spacing:1px;font-weight:900;color:#d8c5ff;margin-bottom:8px}
+.compiler-expected pre{margin:0;color:#bde9a4;font:12px/1.6 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.compiler-editor-pane-v2{overflow:auto}
+.compiler-editor-pane-v2 .python-code-editor{flex:1;min-height:220px}
+.compiler-editor-pane-v2 .compiler-output{min-height:115px;max-height:200px;flex:none}
+.compiler-judge-feedback[data-state=pass]{font-weight:800}
+.compiler-judge-feedback[data-state=fail]{font-weight:700}
+@media(max-width:900px){.compiler-workspace-v2{grid-template-columns:1fr;grid-template-rows:minmax(250px,.75fr) minmax(400px,1.25fr);overflow:auto}.compiler-mission-pane{border-right:0;border-bottom:1px solid #ffffff20}.compiler-mission-box,.compiler-explanation-box{min-height:130px}}
+@media(max-width:760px){.compiler-workspace-v2{grid-template-rows:minmax(230px,.7fr) minmax(480px,1.3fr)}}
