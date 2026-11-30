@@ -451,4 +451,80 @@ body > main,body > footer.site-footer{display:none!important}
 @media(max-width:700px){.python-map-canvas{width:900px}.python-map-header{grid-template-columns:auto 1fr auto}.python-map-heading h2{font-size:17px}.python-level-panel{bottom:48px;max-height:35vh}.intro-sound-button{font-size:8px}}
 @media(prefers-reduced-motion:reduce){.intro-artwork,.intro-stage:before,.intro-stage:after,.map-decoration,.adventure-picker{animation:none!important}}
 
-.node-one{top:215px!important}
+
+/* =========================================
+   ByteQuest interaction + dimensional map
+   ========================================= */
+button{position:relative;isolation:isolate;overflow:hidden;transform:translateZ(0);transition:transform .18s cubic-bezier(.2,.8,.2,1),filter .18s,box-shadow .18s}
+button:active{transform:scale(.94)!important;filter:brightness(1.15)}
+.button-ripple{position:absolute;z-index:10;pointer-events:none;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle,#fff9 0%,#fff5 35%,transparent 72%);transform:translate(-50%,-50%) scale(0);animation:button-ripple-pop .48s ease-out forwards}
+@keyframes button-ripple-pop{0%{opacity:.9;transform:translate(-50%,-50%) scale(.2)}65%{opacity:.55}100%{opacity:0;transform:translate(-50%,-50%) scale(13)}}
+.button-pop{animation:button-pop .24s cubic-bezier(.2,.9,.25,1.25)}
+@keyframes button-pop{0%{scale:1}35%{scale:.91}72%{scale:1.055}100%{scale:1}}
+button:focus-visible{outline:3px solid #d8f36a;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.button-pop,.button-ripple{animation:none!important}}
+/* The effects are separate transparent layers above the supplied intro PNG. */
+.intro-stage{isolation:isolate}
+.intro-artwork{position:relative;z-index:0;display:block;width:100%;height:100%;object-fit:contain}
+.intro-effects{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.sword-shine{position:absolute;left:35.2%;top:27%;width:3.2%;height:30%;clip-path:polygon(34% 0,67% 0,100% 85%,52% 100%,0 85%);background:linear-gradient(100deg,transparent 0%,#fff6 34%,#fff 49%,#fffbd8 57%,transparent 80%);filter:drop-shadow(0 0 9px #fff9c9);opacity:0;transform:translate(-28%,15%) rotate(-13deg);animation:sword-shine-sweep 3.8s ease-in-out infinite}
+.sword-glow{position:absolute;left:33.4%;top:31%;width:8%;height:23%;background:radial-gradient(ellipse,#fff9c966 0%,#fff5a522 40%,transparent 72%);filter:blur(7px);animation:sword-glow-pulse 2.2s ease-in-out infinite}
+.monster-aura{position:absolute;right:-1%;top:4%;width:42%;height:75%;background:radial-gradient(ellipse at 61% 46%,#f05bff66 0%,#a135fa42 36%,#6d31eb22 57%,transparent 73%);filter:blur(8px);mix-blend-mode:screen;animation:monster-aura-surge 3.1s ease-in-out infinite alternate}
+.magic-specks{position:absolute;right:4%;top:12%;width:38%;height:68%;background-image:radial-gradient(circle,#9ffbff 0 1.7px,transparent 2.6px),radial-gradient(circle,#ffb6ff 0 1.4px,transparent 2.5px),radial-gradient(circle,#d3c0ff 0 1px,transparent 2px);background-size:91px 113px,137px 149px,71px 89px;background-position:0 0,35px 21px,18px 55px;opacity:.35;animation:magic-specks-drift 8s linear infinite}
+@keyframes sword-shine-sweep{0%,18%,100%{opacity:0;transform:translate(-30%,18%) rotate(-13deg)}32%{opacity:1}48%{opacity:.2;transform:translate(55%,-12%) rotate(-13deg)}}
+@keyframes sword-glow-pulse{0%,100%{opacity:.28;transform:scale(.88)}50%{opacity:.9;transform:scale(1.12)}}
+@keyframes monster-aura-surge{0%{opacity:.35;transform:scale(.92) rotate(-2deg)}100%{opacity:1;transform:scale(1.09) rotate(2deg)}}
+@keyframes magic-specks-drift{from{background-position:0 0,35px 21px,18px 55px}to{background-position:0 -190px,35px -230px,18px -150px}}
+/* Journey picker is a portal screen, not the old compact modal. */
+.picker-panel-v2{width:min(1000px,calc(100vw - 54px));max-height:calc(100dvh - 52px);padding:30px 34px 24px;border:1px solid #c9b5ff66;border-radius:28px;background:linear-gradient(135deg,#211b40f7,#30264ef4 55%,#17152ff7);box-shadow:0 35px 110px #060413c9,0 0 0 1px #ffffff19;backdrop-filter:blur(20px);text-align:left}
+.picker-topline{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.picker-worldmark{display:flex;align-items:center;gap:9px;color:#f7edc5;font-size:10px;font-weight:900;letter-spacing:1.5px}
+.picker-worldmark>span{color:#e8c96e;font-size:22px}.picker-worldmark small{margin-left:8px;color:#b9addb;font-size:8px;letter-spacing:1px}
+.picker-panel-v2 .picker-close{position:static;flex:0 0 36px}
+.picker-layout{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:stretch}
+.picker-left{padding:6px 0 0}
+.picker-panel-v2 .picker-eyebrow{margin:0 0 10px;color:#d7beff;font-size:9px;letter-spacing:2px}
+.picker-panel-v2 h2{font:700 clamp(34px,4.4vw,48px)/1.02 'Fredoka';letter-spacing:-1px;margin:0 0 12px;color:#fff}
+.picker-panel-v2 h2 em{font-style:normal;color:#e7cb72;text-shadow:0 4px 18px #dfad4b35}
+.picker-panel-v2 .picker-subtitle{font-size:12px;line-height:1.65;color:#c7bfdc;max-width:390px}
+.picker-modes{display:grid;grid-template-columns:1fr;gap:11px;margin:23px 0 0}
+.picker-panel-v2 .mode-option{min-height:104px;display:grid;grid-template-columns:68px 1fr;gap:14px;align-items:center;padding:13px;border-radius:17px;border:1px solid #ffffff25;background:linear-gradient(125deg,#ffffff14,#ffffff06);text-align:left;color:#fff}
+.picker-panel-v2 .mode-option[aria-pressed=true]{border-color:#e4d17b;background:linear-gradient(120deg,#e4c96c2a,#a88afc25);box-shadow:0 0 0 2px #e4c96b25,0 10px 30px #08051748}
+.mode-art{position:relative;width:64px;height:70px;display:grid;place-items:center;border-radius:15px;background:linear-gradient(145deg,#d3b6ff44,#8d6ad733);box-shadow:inset 0 1px #ffffff55,0 6px 14px #0804194c}
+.mode-art>span{font-size:32px;filter:drop-shadow(0 4px 4px #08041966)}
+.mode-art i{position:absolute;right:5px;top:3px;color:#f6da7d;font-style:normal}
+.mode-copy strong,.mode-copy small,.mode-copy>b{display:block}
+.mode-copy strong{font:700 17px 'Fredoka';letter-spacing:.6px}
+.mode-copy small{font-size:9px;line-height:1.5;color:#d0c8e2;margin:4px 0 7px}
+.mode-copy>b{font-size:7px;letter-spacing:1px;color:#e7cd80}.mode-copy>b span{font-size:11px;margin-left:4px}
+.picker-right{padding:12px 0 0 22px;border-left:1px solid #ffffff20}
+.realm-heading>span{font-size:8px;letter-spacing:1.6px;font-weight:900;color:#bca8ec}
+.realm-heading h3{font:600 24px 'Fredoka';color:#fff;margin:7px 0 4px}.realm-heading p{font-size:10px;color:#bfb6d6;margin:0}
+.picker-realms{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:19px}
+.picker-panel-v2 .language-option{position:relative;min-height:132px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:5px;padding:14px;border-radius:16px;border:1px solid #ffffff28;background:linear-gradient(145deg,#ffffff14,#ffffff06);color:white;text-align:left}
+.picker-panel-v2 .language-option[aria-pressed=true]{border-color:#e2d073;background:linear-gradient(145deg,#e2ca7430,#9978e933);box-shadow:inset 0 0 0 1px #e2ca7480,0 12px 28px #09051855}
+.realm-icon{font-size:31px;filter:drop-shadow(0 5px 4px #08041966)}
+.picker-panel-v2 .language-option>b{font:600 14px 'Fredoka'}
+.picker-panel-v2 .language-option>small{font-size:8px;color:#c7bfdc}
+.picker-panel-v2 .language-option>i{position:absolute;right:12px;top:10px;color:#e5cf81;font-size:13px;font-style:normal}
+.realm-python{background:linear-gradient(145deg,#4f815b44,#ffffff05)!important}.realm-javascript{background:linear-gradient(145deg,#b68b3944,#ffffff05)!important}.realm-html{background:linear-gradient(145deg,#3d9bba44,#ffffff05)!important}.realm-java{background:linear-gradient(145deg,#a15c6744,#ffffff05)!important}
+.realm-footnote{margin-top:16px;color:#bcb2d6;font-size:8px}.realm-footnote span{color:#e7c86e;font-size:13px;margin-right:5px}
+.picker-bottom{display:grid;grid-template-columns:1fr auto;align-items:center;gap:16px;margin-top:22px;padding-top:16px;border-top:1px solid #ffffff20}
+.picker-panel-v2 .picker-feedback{font-size:10px;color:#d1c8e5;margin:0;min-height:unset}
+.picker-actions{display:flex;align-items:center;gap:18px}
+.picker-panel-v2 .picker-later{margin:0;color:#c5b9dd;font-size:9px;white-space:nowrap}
+.picker-panel-v2 .picker-continue{width:auto;min-width:190px;padding:14px 18px;border-radius:12px;background:linear-gradient(135deg,#f5d76f,#e9b849);color:#382a3e;box-shadow:0 5px 0 #ad7b35;font-size:9px}
+.picker-panel-v2 .picker-continue:disabled{filter:saturate(.4);opacity:.45}
+@media(max-width:760px){.picker-panel-v2{padding:22px 18px 18px}.picker-layout{grid-template-columns:1fr;gap:17px}.picker-right{border-left:0;border-top:1px solid #ffffff20;padding:15px 0 0}.picker-modes{grid-template-columns:1fr 1fr}.picker-panel-v2 .mode-option{grid-template-columns:1fr;text-align:center;justify-items:center}.mode-art{width:54px;height:48px}.picker-panel-v2 .mode-option{min-height:140px}.picker-panel-v2 .mode-copy small{display:none}.picker-panel-v2 .language-option{min-height:100px}.picker-bottom{grid-template-columns:1fr}.picker-actions{justify-content:space-between}}
+@media(max-width:480px){.picker-modes{grid-template-columns:1fr}.picker-panel-v2 .mode-option{grid-template-columns:56px 1fr;text-align:left;justify-items:stretch;min-height:92px}.picker-panel-v2 .mode-copy small{display:block}.picker-panel-v2 .picker-continue{min-width:0}.picker-worldmark small{display:none}}
+/* 3D illustrated map: raised plateaus, cliff sides, river, and terrain landmarks. */
+.python-map-canvas{position:relative;width:100%;min-width:1100px;height:2300px;min-height:2300px;isolation:isolate;overflow:hidden;background:#9fd1a5}
+.python-map-art{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;filter:drop-shadow(0 8px 12px #325d4930)}
+.python-map-route{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.python-map-viewport{overflow:auto;overscroll-behavior:contain;scroll-behavior:smooth}
+.python-level-node{z-index:5}
+.python-level-node.is-current .level-node-circle{animation:current-level-glow 2s ease-in-out infinite,current-node-bob 3.2s ease-in-out infinite}
+.python-level-panel{max-height:30vh;overflow:auto}
+.python-map-header{pointer-events:none}
+.python-map-header button{pointer-events:auto}
+@media(max-width:760px){.python-map-canvas{min-width:930px}.python-level-panel{width:260px;max-height:34vh}.python-map-header{left:7px;right:7px;grid-template-columns:auto 1fr auto}}
