@@ -543,12 +543,9 @@
     showIntro();
   });
 
-  try {
-    if (localStorage.getItem(INTRO_SEEN_KEY) !== "1") showIntro();
-    else showAdventurePicker();
-  } catch {
-    showIntro();
-  }
+  // Always start with the opening scene. The journey selector is opened
+  // only by Enter the Realm / Skip Intro / My Journeys, never automatically.
+  showIntro();
 
   updateProgressUI();
   showChallenge("loop", false);
