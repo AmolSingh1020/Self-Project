@@ -126,7 +126,7 @@
     });
   }
 
-  function showChallenge(id) {
+  function showChallenge(id, shouldScroll = true) {
     const challenge = challenges[id];
     if (!challenge) return;
     activeChallenge = id;
@@ -157,7 +157,7 @@
     } else {
       feedback.textContent = "Choose an answer to earn your XP.";
     }
-    byId("challengePanel").scrollIntoView({ behavior: "smooth", block: "center" });
+    if (shouldScroll) byId("challengePanel").scrollIntoView({ behavior: "smooth", block: "center" });
   }
 
   function lockAnswers(correctIndex) {
@@ -280,5 +280,5 @@
   });
 
   updateProgressUI();
-  showChallenge("loop");
+  showChallenge("loop", false);
 })();
