@@ -561,3 +561,5 @@ button:focus-visible{outline:3px solid #d8f36a;outline-offset:3px}
 .map-chapter-progress .chapter-progress-track{order:2}
 .map-chapter-progress .map-music-toggle{order:3;align-self:flex-end}
 @media(max-width:640px){.intro-music-toggle{left:2%;top:4%;}.picker-music-toggle{padding:7px 9px}.map-music-toggle{font-size:6px;padding:4px 6px}}
+
+.intro-music-toggle{left:auto!important;right:12.5%!important;top:4%!important}
